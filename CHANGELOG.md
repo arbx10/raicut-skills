@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The places notice now ends: This notice does not change the MIT licence. The zips in `dist/` are rebuilt.
+
 ## 21 Dec 2026
 
 First public release.
