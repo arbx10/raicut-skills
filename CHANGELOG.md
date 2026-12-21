@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased, 21 Dec 2026
+## 21 Dec 2026
+
+First public release.
 
 - Install steps for Claude apps, Claude Code and other agents.
 - A quick start, a fork guide and a link to the sister repo.
