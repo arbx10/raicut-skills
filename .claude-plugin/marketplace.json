@@ -1,0 +1,59 @@
+{
+  "name": "raicut",
+  "owner": {
+    "name": "RAI CUT"
+  },
+  "description": "Open skills from RAI CUT for Claude. Plain text, MIT.",
+  "plugins": [
+    {
+      "name": "subah",
+      "source": "./",
+      "strict": false,
+      "description": "Use for the user's morning triage or daily brief. Reads calendar, mail, meeting notes and pasted notes since the last run. Returns a short, counted brief in chat.",
+      "license": "MIT",
+      "skills": [
+        "./skills/subah"
+      ]
+    },
+    {
+      "name": "tuli",
+      "source": "./",
+      "strict": false,
+      "description": "Use when the user asks for a pitch deck, a phone deck, a one-pager, or an update to one. Holds deck shapes, build gates and checks. A blank template, so fill it with your own story and rules first.",
+      "license": "MIT",
+      "skills": [
+        "./skills/tuli"
+      ]
+    },
+    {
+      "name": "livery",
+      "source": "./",
+      "strict": false,
+      "description": "Use before any visual output for one of the user's brands. Routes to the right design system page and holds the brand rules. A blank template, so fill the routing table first.",
+      "license": "MIT",
+      "skills": [
+        "./skills/livery"
+      ]
+    },
+    {
+      "name": "oikos",
+      "source": "./",
+      "strict": false,
+      "description": "Load before any mail, document, sheet, status update or deck for the user. Holds identity, people, data rules and a pre-ship check. A blank template, so fill it with your own house rules first.",
+      "license": "MIT",
+      "skills": [
+        "./skills/oikos"
+      ]
+    },
+    {
+      "name": "ration",
+      "source": "./",
+      "strict": false,
+      "description": "Use when the user says low usage, or their plan limit is nearly spent. One pass, no agents, no re-reads, no rebuilds, short replies. Standing rules still apply in full.",
+      "license": "MIT",
+      "skills": [
+        "./skills/ration"
+      ]
+    }
+  ]
+}

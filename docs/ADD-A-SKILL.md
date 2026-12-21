@@ -1,0 +1,41 @@
+# Add a skill
+
+A skill is a folder with one file, `SKILL.md`.
+
+## Start
+
+1. Make a folder: `skills/<name>/`. Use lower case letters, digits and hyphens.
+2. Add `SKILL.md`. Start it with this header:
+
+```
+---
+name: <name>
+description: <what it does, then when to use it>
+license: MIT
+---
+```
+
+3. Add a short `README.md` for people who read the folder on GitHub.
+
+## Write it
+
+- Say what it does, when to use it and when not to.
+- Say what it needs: tools, connectors and files.
+- Give the steps, the output and the limits.
+- Keep personal facts out. Put them in a "Your settings" list for private copies.
+- Explain why each rule exists.
+
+## List it
+
+Add the skill in two places.
+
+1. `README.md`, in a table. Link it as `(skills/<name>)`, with its zip.
+2. `.claude-plugin/marketplace.json`, as a plugin entry of its own.
+
+## Check it
+
+```sh
+sh tools/release.sh
+```
+
+It checks the header, both listings and the leak scan. Then it rebuilds the zips.
