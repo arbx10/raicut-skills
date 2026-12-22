@@ -1,4 +1,4 @@
-# RAI CUT skills
+# RITI
 
 > Made for India, the USA, the UK, the EU and Singapore only. We do not offer it for use in any other place. This notice does not change the MIT licence.
 
@@ -40,18 +40,18 @@ Each skill is one folder with one plain-text file. No build step. No dependencie
 **Claude Code.** Install any skill in one step. This needs a current Claude Code release.
 
 ```
-/plugin install subah --marketplace arbx10/raicut-skills
-/plugin install tuli --marketplace arbx10/raicut-skills
-/plugin install livery --marketplace arbx10/raicut-skills
-/plugin install oikos --marketplace arbx10/raicut-skills
-/plugin install ration --marketplace arbx10/raicut-skills
+/plugin install subah --marketplace arbx10/RITI
+/plugin install tuli --marketplace arbx10/RITI
+/plugin install livery --marketplace arbx10/RITI
+/plugin install oikos --marketplace arbx10/RITI
+/plugin install ration --marketplace arbx10/RITI
 ```
 
 On an older version, add the marketplace first:
 
 ```sh
-claude plugin marketplace add arbx10/raicut-skills
-claude plugin install subah@raicut
+claude plugin marketplace add arbx10/RITI
+claude plugin install subah@riti
 ```
 
 **Any other agent.** Copy a skill folder into your agent's skills directory.
@@ -93,7 +93,7 @@ Subah reads your own calendar, mail and notes, through tools you connect. It sto
 
 ## Sister repo
 
-[FFS, the Fav Star Forever System](https://github.com/arbx10/ffs) holds three open design skills: FDS, HEX and TTKL.
+[RANG](https://github.com/arbx10/RANG) holds three open design skills: FDS, HEX and TTKL.
 It casts a full design system from a name and one colour, with every text pair checked for contrast.
 
 ## Contributing

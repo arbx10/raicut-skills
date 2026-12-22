@@ -1,6 +1,6 @@
 # Notice
 
-RAI CUT skills is MIT licensed. See the licence file.
+RITI is MIT licensed. See the licence file.
 
 ## Places
 
