@@ -1,4 +1,4 @@
-# RAI CUT skills
+# RITI
 
 > Made for India, the USA, the UK, the EU and Singapore only. We do not offer it for use in any other place. This notice does not change the MIT licence.
 
@@ -51,8 +51,10 @@ On an older version, add the marketplace first:
 
 ```sh
 claude plugin marketplace add arbx10/raicut-skills
-claude plugin install subah@raicut
+claude plugin install subah@riti
 ```
+
+Added the old `raicut` marketplace before? Run `claude plugin marketplace remove raicut` first.
 
 **Any other agent.** Copy a skill folder into your agent's skills directory.
 
@@ -93,7 +95,7 @@ Subah reads your own calendar, mail and notes, through tools you connect. It sto
 
 ## Sister repo
 
-[FFS, the Fav Star Forever System](https://github.com/arbx10/ffs) holds three open design skills: FDS, HEX and TTKL.
+[RANG](https://github.com/arbx10/ffs) holds three open skills: FDS, HEX and TTKL.
 It casts a full design system from a name and one colour, with every text pair checked for contrast.
 
 ## Contributing
