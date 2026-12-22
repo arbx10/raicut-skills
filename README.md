@@ -89,7 +89,7 @@ Keep your own names, budgets and accounts in a private layer. See [docs/TWO-BUIL
 
 These skills guide an assistant. They are not legal, tax or financial advice.
 
-Not affiliated with or endorsed by Anthropic. Claude is a trade mark of Anthropic.
+Not affiliated with, endorsed by or sponsored by Anthropic. Claude is a trade mark of Anthropic.
 
 Subah reads your own calendar, mail and notes, through tools you connect. It stores nothing itself.
 

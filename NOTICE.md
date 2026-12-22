@@ -15,7 +15,7 @@ Those names belong to their owners.
 
 ## Anthropic
 
-Claude is a trade mark of Anthropic. This project is not affiliated with Anthropic.
+Claude is a trade mark of Anthropic. This project is not affiliated with, endorsed by or sponsored by Anthropic.
 
 ## Not legal advice
 
