@@ -3,7 +3,8 @@
 ## Unreleased
 
 - The places notice now ends: This notice does not change the MIT licence. The zips in `dist/` are rebuilt.
-- RAI CUT skills is now called RITI. The marketplace is now named riti.
+- RAI CUT skills is now called RITI. The marketplace is now named `riti`.
+- To switch, run `claude plugin marketplace remove raicut`, then install again.
 
 ## 21 Dec 2026
 
