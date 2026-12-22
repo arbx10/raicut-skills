@@ -3,7 +3,7 @@
 ## Unreleased
 
 - The places notice now ends: This notice does not change the MIT licence. The zips in `dist/` are rebuilt.
-- RAI CUT skills is now called RITI. The repository moves to arbx10/RITI. The marketplace is now named riti.
+- RAI CUT skills is now called RITI. The marketplace is now named riti.
 
 ## 21 Dec 2026
 
