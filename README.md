@@ -40,17 +40,17 @@ Each skill is one folder with one plain-text file. No build step. No dependencie
 **Claude Code.** Install any skill in one step. This needs a current Claude Code release.
 
 ```
-/plugin install subah --marketplace arbx10/RITI
-/plugin install tuli --marketplace arbx10/RITI
-/plugin install livery --marketplace arbx10/RITI
-/plugin install oikos --marketplace arbx10/RITI
-/plugin install ration --marketplace arbx10/RITI
+/plugin install subah --marketplace arbx10/raicut-skills
+/plugin install tuli --marketplace arbx10/raicut-skills
+/plugin install livery --marketplace arbx10/raicut-skills
+/plugin install oikos --marketplace arbx10/raicut-skills
+/plugin install ration --marketplace arbx10/raicut-skills
 ```
 
 On an older version, add the marketplace first:
 
 ```sh
-claude plugin marketplace add arbx10/RITI
+claude plugin marketplace add arbx10/raicut-skills
 claude plugin install subah@riti
 ```
 
@@ -93,7 +93,7 @@ Subah reads your own calendar, mail and notes, through tools you connect. It sto
 
 ## Sister repo
 
-[RANG](https://github.com/arbx10/RANG) holds three open design skills: FDS, HEX and TTKL.
+[RANG](https://github.com/arbx10/ffs) holds three open design skills: FDS, HEX and TTKL.
 It casts a full design system from a name and one colour, with every text pair checked for contrast.
 
 ## Contributing
