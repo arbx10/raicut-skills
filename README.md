@@ -1,6 +1,6 @@
 # RAI CUT skills
 
-> Made for India, the USA, the UK, the EU and Singapore only. We do not offer it for use in any other place. This is a notice, not a licence term.
+> Made for India, the USA, the UK, the EU and Singapore only. We do not offer it for use in any other place. This notice does not change the MIT licence.
 
 Open skills for Claude and for any agent that reads the SKILL.md format. Free and open source, under the MIT licence.
 
@@ -111,7 +111,7 @@ Made by Raj Basu (Aparajit Basu).
 
 Free and open source, under the MIT licence. See [CREDITS.md](CREDITS.md).
 
-Made for India, the USA, the UK, the EU and Singapore only. We do not offer it for use in any other place. This is a notice, not a licence term.
+Made for India, the USA, the UK, the EU and Singapore only. We do not offer it for use in any other place. This notice does not change the MIT licence.
 <!-- credits:end -->
 
 ## Licence
