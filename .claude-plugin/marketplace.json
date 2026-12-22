@@ -3,7 +3,7 @@
   "owner": {
     "name": "RAI CUT"
   },
-  "description": "Open skills from RAI CUT for Claude. Plain text, MIT.",
+  "description": "RITI. Open skills from RAI CUT for Claude. Plain text, MIT.",
   "plugins": [
     {
       "name": "subah",
