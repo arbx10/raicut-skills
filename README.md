@@ -107,6 +107,8 @@ Please read the [code of conduct](CODE_OF_CONDUCT.md). Report security problems 
 
 Made by Raj Basu (Aparajit Basu).
 
+Raj is a pretty weird and goofy guy. Raj keeps trying different things: daydreaming, design, business and building silly little things. Raj keeps having good luck.
+
 - LinkedIn: <https://www.linkedin.com/in/rajbasu>
 
 Free and open source, under the MIT licence. See [CREDITS.md](CREDITS.md).
