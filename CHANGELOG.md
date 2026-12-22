@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- A line about Raj sits under "Made by" in the README. It comes from `about` in `credits.json`.
 - The places notice now ends: This notice does not change the MIT licence. The zips in `dist/` are rebuilt.
 - RAI CUT skills is now called RITI. The marketplace is now named `riti`.
 - To switch, run `claude plugin marketplace remove raicut`, then install again.
