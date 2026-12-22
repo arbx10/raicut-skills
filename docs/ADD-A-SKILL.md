@@ -16,6 +16,7 @@ license: MIT
 ```
 
 3. Add a short `README.md` for people who read the folder on GitHub.
+4. Copy the repo's `LICENSE` file into the folder. The release check asks for it.
 
 ## Write it
 

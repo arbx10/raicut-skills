@@ -1,7 +1,7 @@
 # Security
 
 These skills are plain text files. They hold no code that runs on its own.
-The release tools are small shell scripts. They read and write local files only.
+The release tools are small shell and Python scripts. They read and write local files only.
 
 ## Reporting a problem
 

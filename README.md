@@ -54,6 +54,8 @@ claude plugin marketplace add arbx10/raicut-skills
 claude plugin install subah@riti
 ```
 
+Added the old `raicut` marketplace before? Run `claude plugin marketplace remove raicut` first.
+
 **Any other agent.** Copy a skill folder into your agent's skills directory.
 
 ## Quick start
@@ -93,7 +95,7 @@ Subah reads your own calendar, mail and notes, through tools you connect. It sto
 
 ## Sister repo
 
-[RANG](https://github.com/arbx10/ffs) holds three open design skills: FDS, HEX and TTKL.
+[RANG](https://github.com/arbx10/ffs) holds three open skills: FDS, HEX and TTKL.
 It casts a full design system from a name and one colour, with every text pair checked for contrast.
 
 ## Contributing
