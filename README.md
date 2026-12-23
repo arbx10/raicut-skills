@@ -9,7 +9,7 @@ Each skill is one folder with one plain-text file. No build step. No dependencie
 ## Who it is for
 
 - People who use Claude every day and want the same results each time.
-- Founders and managers who want a morning brief, house rules and deck rules.
+- Founders and managers who want a morning brief, house rules, deck rules and letters.
 - Anyone who wants a blank template to fill with their own rules.
 
 ## Skills
@@ -29,6 +29,16 @@ Each skill is one folder with one plain-text file. No build step. No dependencie
 | [livery](skills/livery) | A blank router for your brand design systems. | [zip](dist/livery.zip) |
 | [ration](skills/ration) | A low usage mode: one pass, no agents, short replies. | [zip](dist/ration.zip) |
 
+### Letters
+
+| Skill | What it does | Download |
+|---|---|---|
+| [lttr](skills/lttr) | Picks the right letter skill. Needs the four below. | [zip](dist/lttr.zip) |
+| [lttr-business](skills/lttr-business) | Letters to clients, partners, vendors and investors. | [zip](dist/lttr-business.zip) |
+| [lttr-formal](skills/lttr-formal) | Notices, demands, complaints and authorisations. Not legal advice. | [zip](dist/lttr-formal.zip) |
+| [lttr-hr](skills/lttr-hr) | Offers, references, resignations and other work letters. | [zip](dist/lttr-hr.zip) |
+| [lttr-personal](skills/lttr-personal) | Thanks, apologies, condolences and invitations. | [zip](dist/lttr-personal.zip) |
+
 ## Install
 
 **Claude apps (claude.ai and Claude Desktop).**
@@ -45,7 +55,10 @@ Each skill is one folder with one plain-text file. No build step. No dependencie
 /plugin install livery --marketplace arbx10/raicut-skills
 /plugin install oikos --marketplace arbx10/raicut-skills
 /plugin install ration --marketplace arbx10/raicut-skills
+/plugin install lttr --marketplace arbx10/raicut-skills
 ```
+
+The `lttr` line installs all five letter skills at once.
 
 On an older version, add the marketplace first:
 
@@ -63,6 +76,7 @@ Added the old `raicut` marketplace before? Run `claude plugin marketplace remove
 1. Install oikos and fill in its blank rules with your own.
 2. Install subah. Then ask: "Run my morning triage."
 3. Say "low usage" on a busy day. Ration then keeps every reply short.
+4. Install lttr. Then say: "Write a letter to thank a client."
 
 The templates (oikos, tuli and livery) do little until you fill them in.
 

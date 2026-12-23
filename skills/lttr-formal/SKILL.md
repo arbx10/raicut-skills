@@ -1,0 +1,73 @@
+---
+name: lttr-formal
+description: "Use when the user needs something on record: notices, payment demands, complaints, authorisations, disputes, contract terminations, or letters to a bank, landlord, regulator or government office. Drafts in chat first, then offers a Word file, a PDF or a mail draft. Never sends. Drafts only, not legal advice. For staff matters use lttr-hr. For ordinary client mail use lttr-business."
+license: MIT
+---
+
+# LTTR: formal and legal-style letters
+
+A stranger, a regulator or a court may read this letter later. It must stand on its own facts. It is a draft and not legal advice.
+
+## Before drafting
+
+Search the user's notes, past mail and connected files for the facts first. Then ask only what is still open, in one short form with buttons.
+
+Never invent a name, date, amount, address or event. A gap stays a question. A wrong fact in a signed letter is costly.
+
+Settle these points:
+
+- The exact legal name of each party, and who signs.
+- The governing document, its date and the clause relied on. Read it if it is available.
+- A dated list of events, with the proof for each.
+- The remedy wanted, the amount and the deadline.
+- The country or state, and how the contract says notices must be served.
+- Whether a lawyer is acting or a case is open. If so, suggest that the lawyer sends it.
+
+## Writing
+
+- Put the point in the first two sentences. Aim for one page.
+- Keep sentences short. Read the letter aloud, and vary the length so it does not sound clipped.
+- Cut any line that would fit any letter to anyone.
+- Use one form of "we" or "I" throughout. Follow the user's setting, or ask once.
+- State facts and dates. Keep adjectives, motives and accusations of crime out.
+- Mark what is alleged or believed as such. Flag any line that might admit fault.
+- Quote clauses exactly, with their number.
+- Cite a law only after opening a current source in this session. Give the link in chat. If it cannot be opened, leave the law out and say so.
+- Never state a legal deadline from memory. List it as a question for a lawyer.
+- Threaten only steps the sender may lawfully take and means to take.
+- Ask whether to add "without prejudice" or a reservation of rights. Their effect varies by place.
+- Leave out government ID and full account numbers. If an office needs one, leave a ruled blank to fill by hand.
+
+## Shapes
+
+| Letter | Order |
+|---|---|
+| Notice | Parties, document and clause, the notice given, effective date, what follows |
+| Payment demand | Debt and basis, invoice table, total, deadline, how to pay, next step |
+| Complaint | Reference, what happened by date, effect, remedy wanted, reply date |
+| Authorisation | Who authorises whom, exact powers, limits, start and end dates, signature |
+| Reply to a claim | Their letter and date, point by point answer, position, next step |
+
+Use a reference and a subject line. Number the facts when there are more than three. List every document relied on as an enclosure.
+
+Before delivery, check each date, amount, name and clause against its source. Check that table rows add up. Recommend a lawyer's review before anything is served, and name what they should check.
+
+## Delivering
+
+1. Show the full letter as text in chat, in a code block. Build nothing yet.
+2. Ask which other formats to make: Word, PDF, mail draft, or text only. If the user already named one, make it without asking.
+3. Look at every page of a finished file. Fix a signature stranded alone on a page.
+4. For a mail draft, write a short cover note and attach the PDF. Picking the mail draft covers making that PDF. Warn that email may not count as valid service. Use an address only if it is confirmed. Otherwise leave it empty and say so.
+
+Never send. "Draft" means save to the Drafts folder.
+
+If a format cannot be made here, deliver the rest. Name what is missing. End with anything unconfirmed, or "None open".
+
+## Your settings
+
+Keep these in your private copy or in your assistant's memory. Never commit them to a public fork.
+
+- Your name forms, sign-offs and contact lines for each audience
+- "We" or "I" when one person signs
+- Date style, spelling and the longest sentence you allow
+- Font and letterhead
