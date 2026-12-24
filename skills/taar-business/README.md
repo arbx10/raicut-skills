@@ -24,9 +24,9 @@ One of the five TAAR skills. Taar is Hindi for telegram, the old express letter.
 
 - It tells your assistant never to send. You send, after you have checked.
 - It tells your assistant to ask, not guess. A gap it cannot fill stays in [square brackets]. Check every fact before you sign.
-- It is not legal advice. Have a lawyer check any letter with legal effect.
-- Anti-spam law may apply to commercial email, texts and direct messages you send. This skill does not check consent for you.
-- Letters hold other people's personal data. At work, data protection law may apply to your use.
+- It is not legal advice. It is not a substitute for the advice of an attorney or lawyer. It is not written to fit the law of any one place. Have a lawyer check any letter with legal effect.
+- Anti-spam law may apply to commercial email, texts and direct messages you send. This skill does not check consent or handle opt out requests for you.
+- Letters hold other people's personal data. Outside purely personal use, data protection law may apply.
 
 ## Files
 

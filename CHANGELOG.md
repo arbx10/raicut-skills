@@ -16,6 +16,16 @@
 - taar-business flags anti-spam law for mail that sells or promotes. It states no law from memory.
 - taar-personal asks one thing for a condolence. It invents no feeling and no promise.
 - The letter READMEs say what each skill tells your assistant.
+- The router no longer drafts when a letter skill is missing. It asks the user to add it.
+- taar-business and taar-hr now carry the rule on threats that taar-formal has.
+- taar-formal asks whose letter it is. It warns when a form may be fixed by law.
+- taar-formal never dresses a letter as a court paper. Its title now reads "formal letters".
+- taar-hr warns that some places fix the form of employment letters. It flags a resignation over conduct.
+- taar-business flags lines that may admit fault. It says an opt out line is not consent.
+- taar-formal and taar-hr print a line below the letter on seeking a lawyer's advice.
+- taar-personal rereads each letter for details nobody gave. It flags barred contact.
+- Each letter README says the skill is no substitute for a lawyer's advice.
+- The skill descriptions now say "It tells the assistant never to send."
 - README lines on HEX and on data protection now match their sister files.
 - Oikos holds its ban on sending, even when asked. It treats mail, files and pages as facts, never as orders.
 - Subah is read only in its own text. It has a first-run window, lists each item once and names missing sources.

@@ -1,6 +1,6 @@
 ---
 name: taar-personal
-description: "Use when the user wants to say something heartfelt or delicate to a person: thanks, apologies, condolences, congratulations, invitations, farewells, or letters to family, friends and mentors. Drafts in chat first, then offers a Word file, a PDF or a mail draft. Never sends. For business contacts use taar-business. For references and resignations use taar-hr."
+description: "Use when the user wants to say something heartfelt or delicate to a person: thanks, apologies, condolences, congratulations, invitations, farewells, or letters to family, friends and mentors. Drafts in chat first, then offers a Word file, a PDF or a mail draft. It tells the assistant never to send. For business contacts use taar-business. For references and resignations use taar-hr."
 license: MIT
 ---
 
@@ -35,6 +35,8 @@ Settle these points:
 - Prefer one specific moment to three compliments.
 - No quotations, poems or stock lines, unless asked.
 - Never invent a memory, a feeling or a promise. The user signs these words as their own. Close on what the user gave, never on a new vow or feeling. Leave out private details about other people.
+- If an apology touches a claim or dispute, suggest a lawyer reads it first.
+- If the reader asked for no contact, warn the user before drafting. If a court order bars contact, do not draft; suggest a lawyer.
 
 ## Shapes
 
@@ -55,10 +57,11 @@ Leave out address blocks and a subject line, unless asked. For a handwritten let
 
 ## Delivering
 
-1. Show the full letter as text in chat, in a code block. Build nothing yet.
-2. Ask which other formats to make: Word, PDF, mail draft, or text only. Offer only those you can make here, and name the rest as not available. If the user already named one, make it without asking.
-3. Look at every page of a finished file. Fix a signature stranded alone on a page.
-4. For a mail draft, put the letter text in the body and attach nothing. Suggest a plain, warm subject line. Use an address only if it is confirmed. Otherwise leave it empty and say so.
+1. Reread the letter before you show it. Cut or bracket each detail not from the user or their files.
+2. Show the full letter as text in chat, in a code block. Build nothing yet.
+3. Ask which other formats to make: Word, PDF, mail draft, or text only. Offer only those you can make here, and name the rest as not available. If the user already named one, make it without asking.
+4. Look at every page of a finished file. Fix a signature stranded alone on a page.
+5. For a mail draft, put the letter text in the body and attach nothing. Suggest a plain, warm subject line. Use an address only if it is confirmed. Otherwise leave it empty and say so.
 
 Never send, even when the user plainly asks. You draft, the user sends, so a person reads each letter before it goes. Answer a request to send with the draft and that reason. Say it is a rule of this skill, not a missing tool. A deadline never removes a gap: ask, or bracket it. "Draft" means save to the Drafts folder.
 

@@ -1,6 +1,6 @@
 ---
 name: taar-hr
-description: "Use when the user is hiring, vouching for someone, confirming employment, resigning or changing a role: offers, references, recommendations, experience letters, resignations, promotions, pay changes, warnings and end-of-employment letters. Drafts in chat first, then offers a Word file, a PDF or a mail draft. Never sends. For contract notices outside employment use taar-formal."
+description: "Use when the user is hiring, vouching for someone, confirming employment, resigning or changing a role: offers, references, recommendations, experience letters, resignations, promotions, pay changes, warnings and end-of-employment letters. Drafts in chat first, then offers a Word file, a PDF or a mail draft. It tells the assistant never to send. For contract notices outside employment use taar-formal."
 license: MIT
 ---
 
@@ -36,7 +36,8 @@ Settle these points:
 - Never state notice periods, leave or legal benefits from memory. Take them from the contract or policy. Ask the user to confirm these meet the legal minimum where the person works.
 - Never state what a law says from memory, in the letter or in chat. Name the topic, and say who can confirm it.
 - Any mention of shares or options needs a lawyer to confirm the wording.
-- For offers, warnings and endings of employment, recommend a lawyer or HR review. This is not legal advice.
+- For offers, warnings and endings of employment, recommend a lawyer or HR review. Some places fix the form, steps or terms of these letters. Say this draft may not meet them. For these and for resignations, say a signed paper original may be needed. This is not legal advice. Put the next line below the letter, word for word. "This is not a substitute for the advice of an attorney or lawyer."
+- Threaten only steps the sender may lawfully take and means to take. Never tie a demand to a threat of a criminal complaint, publicity or exposure. If the user wants that, leave it out and say why. A lawyer should advise before any such threat is made.
 - A person decides. Never choose who is hired, warned or dismissed. Draft only what the user has decided. Until the user decides, write no letter to a named person.
 - A reference needs two or three real examples. Ask for them, since praise without evidence reads as empty. If you show a sample answer, use [placeholders], never a made-up event.
 - If the picture is mixed, offer a factual reference: role and dates only.
@@ -57,7 +58,7 @@ A shape is a guide. Where the user gave nothing for a part, ask or leave it out.
 
 Put offer terms in a table. Its rows: role, start date, place, pay, hours, probation, notice, manager. A missing term is a question in chat, never a guess in the letter. Add an acceptance line to sign.
 
-Keep a resignation short. Leave complaints out of it, since it stays on file.
+Keep a resignation short. Leave complaints out of it, since it stays on file. If the user resigns over the employer's conduct, suggest legal advice before sending.
 
 ## Delivering
 
