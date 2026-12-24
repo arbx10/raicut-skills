@@ -33,7 +33,7 @@ Put the description in double quotes if it holds a colon.
 Add the skill in two places.
 
 1. `README.md`, in a table. Link it as `(skills/<name>)`, with its zip.
-2. `.claude-plugin/marketplace.json`, as a plugin entry of its own.
+2. `.claude-plugin/marketplace.json`, as a plugin entry of its own. Copy the description from `SKILL.md` word for word. A test compares them.
 
 ## Check it
 
