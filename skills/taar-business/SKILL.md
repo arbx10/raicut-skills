@@ -1,10 +1,10 @@
 ---
-name: lttr-business
-description: "Use when the user wants a letter or formal email to a client, partner, vendor or investor: introductions, proposals, follow-ups, price changes, renewals, delays, apologies and thanks. Drafts in chat first, then offers a Word file, a PDF or a mail draft. Never sends. For notices, demands and complaints use lttr-formal. For offers, references and resignations use lttr-hr."
+name: taar-business
+description: "Use when the user wants a letter or formal email to a client, partner, vendor or investor: introductions, proposals, follow-ups, price changes, renewals, delays, apologies and thanks. Drafts in chat first, then offers a Word file, a PDF or a mail draft. Never sends. For notices, demands and complaints use taar-formal. For offers, references and resignations use taar-hr."
 license: MIT
 ---
 
-# LTTR: business letters
+# TAAR: business letters
 
 Decide the one business result the letter must get. Then write only what serves it.
 

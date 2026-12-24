@@ -1,10 +1,10 @@
 ---
-name: lttr-formal
-description: "Use when the user needs something on record: notices, payment demands, complaints, authorisations, disputes, contract terminations, or letters to a bank, landlord, regulator or government office. Drafts in chat first, then offers a Word file, a PDF or a mail draft. Never sends. Drafts only, not legal advice. For staff matters use lttr-hr. For ordinary client mail use lttr-business."
+name: taar-formal
+description: "Use when the user needs something on record: notices, payment demands, complaints, authorisations, disputes, contract terminations, or letters to a bank, landlord, regulator or government office. Drafts in chat first, then offers a Word file, a PDF or a mail draft. Never sends. Drafts only, not legal advice. For staff matters use taar-hr. For ordinary client mail use taar-business."
 license: MIT
 ---
 
-# LTTR: formal and legal-style letters
+# TAAR: formal and legal-style letters
 
 A stranger, a regulator or a court may read this letter later. It must stand on its own facts. It is a draft and not legal advice.
 
