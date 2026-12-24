@@ -7,6 +7,10 @@ set -eu
 for f in LICENSE CREDITS.md; do
     [ -f "$f" ] || { echo "pack: $f is missing at the repo root. Run python3 tools/credits.py"; exit 1; }
 done
+# cp and zip follow or carry whatever they meet.
+# So stop on links, hidden files and scratch files.
+odd=$(find skills ! \( -name .DS_Store -type f \) \( -type l -o -name '.*' -o -name '#*#' -o -name '*.bak' -o -name '*.orig' -o -name '*~' -o -name '*.sw?' -o -name '*.log' \))
+[ -z "$odd" ] || { echo "pack: these must not ship, remove them first:"; echo "$odd"; exit 1; }
 here=$(pwd)
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
@@ -16,6 +20,6 @@ for d in skills/*/; do
     cp -R "skills/$name" "$work/$name"
     cp LICENSE CREDITS.md "$work/$name/"
     rm -f "dist/$name.zip"
-    (cd "$work" && zip -q -r -X "$here/dist/$name.zip" "$name" -x '*/.DS_Store')
+    (cd "$work" && zip -q -r -X "$here/dist/$name.zip" "$name" -x '*/.DS_Store' '*/__pycache__/*' '*.pyc')
     echo "packed $name"
 done

@@ -13,7 +13,7 @@ Ration keeps your assistant lean when your plan limit is nearly spent.
 
 - One pass per deliverable, no agents and no re-reads.
 - Small research budgets: two searches and two page fetches.
-- Replies under 120 words, result first.
+- Replies under 120 words, result first. A reply that is the deliverable can run longer.
 
 ## Limits
 

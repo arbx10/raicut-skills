@@ -12,7 +12,7 @@ Your other rules still apply. This card says how to follow them cheaply. Another
 
 - Read the message twice. List the deliverables in one line. Do one at a time.
 - Ask every output-changing doubt in one form, four questions at most.
-- Never send a second form for the same deliverable.
+- Never send a second form for the same deliverable. The one exception is the clear yes in section 7.
 - Read only the notes the task names. Load at most one task skill.
 - Never run an audit or an "update everything" sweep unasked.
 
@@ -46,4 +46,4 @@ When the chat is long or the limit is near, write a handoff note. It holds the s
 
 ## 7. Never skipped
 
-Safety rules, honesty rules and the user's standing rules, in full. Cheap never means skipped.
+Safety rules, honesty rules and the user's standing rules, in full. Cheap never means skipped. Always get a clear yes before you send, delete, publish or pay. Ask again if you must, even after a form. A plain request for that step is a yes.

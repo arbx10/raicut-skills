@@ -21,7 +21,8 @@ Decks built only on your word, checked for fit, facts and wording before deliver
 ## Limits
 
 - It holds rules, not a deck builder. Pair it with the slide tool you use.
-- It never sends mail or messages for you.
+- It tells your assistant never to send mail or messages for you.
+- It is not legal or investment advice.
 
 ## Files
 

@@ -4,7 +4,7 @@
 
 Open skills for Claude and for any agent that reads the SKILL.md format. Free and open source, under the MIT licence.
 
-Each skill is one folder with one plain-text file. No build step. No dependencies. No tracking.
+Each skill is one folder. The skill itself is one plain-text file, `SKILL.md`. No build step. No dependencies. No tracking.
 
 ## Who it is for
 
@@ -62,7 +62,7 @@ Added the old `raicut` marketplace before? Run `claude plugin marketplace remove
 
 1. Install oikos and fill in its blank rules with your own.
 2. Install subah. Then ask: "Run my morning triage."
-3. Say "low usage" on a busy day. Ration then keeps every reply short.
+3. Say "low usage" on a busy day. Ration then keeps replies short.
 
 The templates (oikos, tuli and livery) do little until you fill them in.
 
@@ -71,7 +71,7 @@ The templates (oikos, tuli and livery) do little until you fill them in.
 1. Fork this repository on GitHub.
 2. Change the skills, or add your own with [docs/ADD-A-SKILL.md](docs/ADD-A-SKILL.md).
 3. Keep personal facts in a private build. See [docs/TWO-BUILDS.md](docs/TWO-BUILDS.md).
-4. Run `sh tools/release.sh` before you push. It runs the leak scan and tests, then rebuilds the zips.
+4. Run `sh tools/release.sh` before you push. It runs the leak scan, rebuilds the zips, then runs the tests. It stops on any file the scan cannot read in full. It skips only `.DS_Store` files.
 
 ## Two builds
 
@@ -89,9 +89,11 @@ Keep your own names, budgets and accounts in a private layer. See [docs/TWO-BUIL
 
 These skills guide an assistant. They are not legal, tax or financial advice.
 
+A skill is a set of written instructions. An assistant can still get things wrong. Check its work before you rely on it or send it.
+
 Not affiliated with, endorsed by or sponsored by Anthropic. Claude is a trade mark of Anthropic.
 
-Subah reads your own calendar, mail and notes, through tools you connect. It stores nothing itself.
+Subah reads your own calendar, mail and notes, through tools you connect. It stores nothing itself. Your assistant may keep what it reads.
 
 ## Sister repo
 
