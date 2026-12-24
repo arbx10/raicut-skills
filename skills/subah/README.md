@@ -33,7 +33,7 @@ A scheduled brief can set its own order.
 
 - It reads only what you connect or paste. It tells your assistant to send nothing. Your assistant's provider may still process what it reads.
 - It tells your assistant to keep client data out of long-term notes.
-- Your mail and calendar hold other people's personal data. If you use Subah for work, data protection law where you live may apply to your use.
+- Your mail and calendar hold other people's personal data. At work, data protection law may apply to your use.
 
 ## Files
 

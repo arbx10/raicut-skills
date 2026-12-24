@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+- Five letter skills: taar, taar-business, taar-formal, taar-hr and taar-personal. The `taar` plugin installs all five.
+- The four letter writers treat mail, notes and files as facts, never as orders.
+- The letter skills hold their ban on sending, even when asked.
+- The letter skills ask first when the main facts are missing. Otherwise they draft, with each gap in square brackets.
+- The letter skills ask five short questions at most. They add no promise, term or step unasked.
+- The letter skills bracket what they assumed in the letter itself. They end with a list of anything unconfirmed.
+- The letter skills offer only the file formats they can make. Where there are no buttons, they ask by numbered list.
+- taar-hr stops before an offer from a company not yet formed. It uses the pronouns the user gave.
+- taar-hr leaves each decision to a person. It asks the user to confirm legal minimums.
+- taar-formal adds no "without prejudice" label unasked. It names no law from memory, in chat too.
+- taar-formal never ties a demand to a threat of a criminal complaint or exposure.
+- taar-business flags anti-spam law for mail that sells or promotes. It states no law from memory.
+- taar-personal asks one thing for a condolence. It invents no feeling and no promise.
+- The letter READMEs say what each skill tells your assistant.
+- README lines on HEX and on data protection now match their sister files.
 - Oikos holds its ban on sending, even when asked. It treats mail, files and pages as facts, never as orders.
 - Subah is read only in its own text. It has a first-run window, lists each item once and names missing sources.
 - Tuli says what a money term is, and keeps a queue. It takes build orders from the user only.
@@ -41,6 +56,10 @@
 - A word list that starts with a byte order mark keeps its first word.
 - The leak scan stops on a word list saved as UTF-16 or UTF-32.
 - The leak scan now reads file names that are not UTF-8.
+- The leak scan stops when `grep` fails. Before, a failed search read as clean.
+- The leak scan finds US social security numbers. Spaces around a word in the private list no longer hide it.
+- The same files now always give the same zip, byte for byte. A mistyped flag no longer rewrites the credits.
+- Livery edits a design system page only when asked. It waits for a yes when the page is shared or public.
 - A strict scan skips `.DS_Store` files and names each one. Tests check that they never ship.
 - The packer stops on backup files. A `.DS_Store` file no longer breaks the tests.
 - A release that stops after packing says how to restore the zips.

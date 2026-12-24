@@ -41,6 +41,10 @@ class Credits(unittest.TestCase):
     def test_in_step(self):
         self.assertEqual(run_check(ROOT), 0, 'run python3 tools/credits.py')
 
+    def test_mistyped_flag_stops(self):
+        done = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'credits.py'), '--chek'], capture_output=True, text=True)
+        self.assertEqual((done.returncode, done.stdout), (2, ''))
+
     def test_files_show_every_value(self):
         c = C.load()
         credits, readme = read(os.path.join(ROOT, 'CREDITS.md')), read(os.path.join(ROOT, 'README.md'))

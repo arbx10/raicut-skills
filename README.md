@@ -9,7 +9,7 @@ Each skill is one folder. The skill itself is one plain-text file, `SKILL.md`. N
 ## Who it is for
 
 - People who use Claude every day and want the same results each time.
-- Founders and managers who want a morning brief, house rules and deck rules.
+- Founders and managers who want a morning brief, house rules, deck rules and letters.
 - Anyone who wants a blank template to fill with their own rules.
 
 ## Skills
@@ -29,6 +29,16 @@ Each skill is one folder. The skill itself is one plain-text file, `SKILL.md`. N
 | [livery](skills/livery) | A blank router for your brand design systems. | [zip](dist/livery.zip) |
 | [ration](skills/ration) | A low usage mode: one pass, no agents, short replies. | [zip](dist/ration.zip) |
 
+### Letters
+
+| Skill | What it does | Download |
+|---|---|---|
+| [taar](skills/taar) | Picks the right letter skill. Needs the four below. | [zip](dist/taar.zip) |
+| [taar-business](skills/taar-business) | Letters to clients, partners, vendors and investors. | [zip](dist/taar-business.zip) |
+| [taar-formal](skills/taar-formal) | Notices, demands, complaints and authorisations. Not legal advice. | [zip](dist/taar-formal.zip) |
+| [taar-hr](skills/taar-hr) | Offers, references, resignations and other work letters. | [zip](dist/taar-hr.zip) |
+| [taar-personal](skills/taar-personal) | Thanks, apologies, condolences and invitations. | [zip](dist/taar-personal.zip) |
+
 ## Install
 
 **Claude apps (claude.ai and Claude Desktop).**
@@ -45,7 +55,10 @@ Each skill is one folder. The skill itself is one plain-text file, `SKILL.md`. N
 /plugin install livery --marketplace arbx10/raicut-skills
 /plugin install oikos --marketplace arbx10/raicut-skills
 /plugin install ration --marketplace arbx10/raicut-skills
+/plugin install taar --marketplace arbx10/raicut-skills
 ```
+
+The `taar` line installs all five letter skills at once. Install `taar`, or single letter skills, not both.
 
 On an older version, add the marketplace first:
 
@@ -63,6 +76,7 @@ Added the old `raicut` marketplace before? Run `claude plugin marketplace remove
 1. Install oikos and fill in its blank rules with your own.
 2. Install subah. Then ask: "Run my morning triage."
 3. Say "low usage" on a busy day. Ration then keeps replies short.
+4. Install taar. Then say: "Write a letter to thank a client."
 
 The templates (oikos, tuli and livery) do little until you fill them in.
 
@@ -98,7 +112,7 @@ Subah reads your own calendar, mail and notes, through tools you connect. It sto
 ## Sister repo
 
 [RANG](https://github.com/arbx10/ffs) holds three open skills: FDS, HEX and TTKL.
-It casts a full design system from a name and one colour, with every text pair checked for contrast.
+HEX casts a full design system from a name and one colour. It checks a fixed list of colour pairs for contrast.
 
 ## Contributing
 
@@ -113,7 +127,7 @@ Made by Raj Basu (Aparajit Basu).
 
 Raj is a pretty weird and goofy guy. Raj keeps trying different things: daydreaming, design, business and building silly little things. Raj keeps having good luck.
 
-- LinkedIn: <https://www.linkedin.com/in/rajbasu>
+- Contact: DM Raj on LinkedIn: <https://www.linkedin.com/in/rajbasu>
 
 Free and open source, under the MIT licence. See [CREDITS.md](CREDITS.md).
 

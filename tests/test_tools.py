@@ -37,7 +37,7 @@ class LeakScan(unittest.TestCase):
         plants = [
             'jo' + AT + 'example.org', '98765 ' + '43210', '+1 415 ' + '555 2671', '(415) ' + '555-2671',
             '415-' + '555-2671', '+44 20 ' + '7946 0958', '020 ' + '7946 0958', '+65 9123 ' + '4567',
-            '4111 1111 ' + '1111 1111', '1234 5678 ' + '9012', 'ABCDE' + '1234F',
+            '4111 1111 ' + '1111 1111', '1234 5678 ' + '9012', 'ABCDE' + '1234F', '123-45' + '-6789',
             'sk-' + 'abc123DEF456ghi789', 'AKIA' + 'IOSFODNN7EXAMPLE', 'xoxb-' + '1234-5678-abcd',
             'password = ' + '"hunter2hunter2"', '-----BEGIN RSA ' + 'PRIVATE KEY-----', 'g' * 30,
             '550E8400-' + 'E29B-41D4-A716-4466' + '55440000', 'https://claude.ai/' + 'code/abc',
@@ -52,11 +52,19 @@ class LeakScan(unittest.TestCase):
                 self.assertEqual(self.scan().returncode, 1)
 
     def test_credits_pass_alone(self):
-        mail, phone = 'jo' + AT + 'example.org', '+91 00000 ' + '00000'
+        # A mail address and a phone in credits.json pass when they stand alone. Made-up values stand in here.
+        mail, phone = 'jo' + AT + 'example.org', '+1 415 ' + '555 2671'
         self.put('credits.json', json.dumps({'name': 'Jo', 'email': mail, 'phone': phone}, indent=2) + '\n')
         self.put('a.md', '<%s> %s %s.\n%s, %s\n' % (mail, mail, mail, phone, phone))
         self.assertEqual(self.scan().returncode, 0, self.scan().stdout)
         for text in ('x' + mail, mail + '.example.org', phone + '99999'):
+            with self.subTest(text):
+                self.put('a.md', text + '\n')
+                self.assertEqual(self.scan().returncode, 1)
+
+    def test_no_credits_no_pass(self):
+        self.put('credits.json', json.dumps({'name': 'Jo', 'email': '', 'phone': ''}, indent=2) + '\n')
+        for text in ('jo' + AT + 'example.org', '+1 415 ' + '555 2671'):
             with self.subTest(text):
                 self.put('a.md', text + '\n')
                 self.assertEqual(self.scan().returncode, 1)
@@ -151,6 +159,24 @@ class LeakScan(unittest.TestCase):
             self.assertEqual(done.returncode, 2)
             self.assertIn('could not walk every folder', done.stderr)
             self.assertNotIn('clean', done.stdout)
+
+    def test_failed_grep_stops_it(self):
+        # The first stand-in fails at once. The second fails on one pattern only.
+        real = shutil.which('grep')
+        for body in ('exit 2', 'case "$*" in *dropbox*) exit 2 ;; esac; exec %s "$@"' % real):
+            with self.subTest(body):
+                stub = os.path.dirname(self.put('bin/grep', '#!/bin/sh\n%s\n' % body))
+                os.chmod(os.path.join(stub, 'grep'), 0o755)
+                done = self.scan(PATH=stub + os.pathsep + os.environ['PATH'])
+                self.assertEqual((done.returncode, 'clean' in done.stdout), (2, False), done.stderr)
+
+    def test_private_list_spaces(self):
+        self.put('a.md', 'the Acme Plan is here\n')
+        words = os.path.join(tempfile.mkdtemp(), 'words.txt')
+        self.addCleanup(shutil.rmtree, os.path.dirname(words))
+        with open(words, 'w', encoding='utf-8') as f:
+            f.write('  acme plan \t\r\n')
+        self.assertEqual(self.scan(DENYLIST=words).returncode, 1)
 
     def test_missing_is_not_clean(self):
         gone = os.path.join(self.dir, 'gone')
@@ -332,6 +358,23 @@ class Release(unittest.TestCase):
         self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
         with zipfile.ZipFile(self.path('dist', 'tuli.zip')) as z:
             self.assertFalse([n for n in z.namelist() if 'pyc' in n or 'DS_Store' in n])
+
+    def test_private_build_stops(self):
+        self.write('skills', 'tuli', 'Private.md')
+        done = subprocess.run(['sh', 'tools/pack.sh'], cwd=self.dir, capture_output=True, text=True)
+        self.assertEqual((done.returncode, os.path.exists(self.path('dist', 'tuli.zip'))), (1, False), done.stdout)
+
+    def test_same_files_same_bytes(self):
+        zips = []
+        for mode, stamp in ((0o644, 10 ** 9), (0o600, 2 * 10 ** 9)):
+            for base, dirs, files in os.walk(self.path('skills')):
+                for name in dirs + files:
+                    os.utime(os.path.join(base, name), (stamp, stamp))
+                    os.chmod(os.path.join(base, name), 0o755 if name in dirs else mode)
+            subprocess.run(['sh', 'tools/pack.sh'], cwd=self.dir, check=True, capture_output=True)
+            with open(self.path('dist', 'tuli.zip'), 'rb') as f:
+                zips.append(f.read())
+        self.assertEqual(zips[0], zips[1])
 
     def test_stop_says_zips_changed(self):
         with open(self.path('tests', 'test_ok.py'), 'a', encoding='utf-8') as f:
