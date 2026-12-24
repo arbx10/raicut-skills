@@ -19,7 +19,7 @@ Livery never holds colour or font values itself.
 
 ## Limits
 
-- It tells your assistant to stop and ask when a brand has no system.
+- It tells your assistant to stop and ask when it has no brand values.
 - It tells your assistant never to guess the status of a trade mark. Follow your counsel's wording.
 - It tells your assistant to self-host every font. It links none from another site.
 - It tells your assistant to ask for a missing font file.

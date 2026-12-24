@@ -27,6 +27,7 @@
 - Livery goes on at once when the user gives the brand's values.
 - Livery asks for a missing font file. It checks a font's licence before hosting.
 - Livery says when its table is unfilled, even when it goes on.
+- The Livery README limit line matches step 1.
 - Ration always gets a clear yes before it sends, deletes, publishes or pays.
 - A test compares each zip in `dist/` with its source. Another checks each skill header.
 - The leak scan now finds more. It finds US, UK and Singapore phone numbers. It finds card and ID numbers, keys and private paths.
