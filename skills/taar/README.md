@@ -1,6 +1,6 @@
 # TAAR: pick the right letter
 
-> Made for India, the USA, the UK, the EU and Singapore only. We do not offer it for use in any other place. This notice does not change the MIT licence.
+> Made for India, the USA, the UK, the EU, Singapore and Canada only. We do not offer it for use in any other place. We do not offer it for use in Quebec. This notice does not change the MIT licence.
 
 Taar is Hindi for telegram, the old express letter. It asks what the letter is for, then hands over to the right skill.
 
@@ -23,7 +23,7 @@ In Claude Code, the `taar` plugin installs all five. In the Claude apps, add eac
 
 ## Limits
 
-- It never sends anything.
+- It tells your assistant never to send.
 - It is not legal advice.
 
 ## Files

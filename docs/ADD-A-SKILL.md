@@ -1,6 +1,6 @@
 # Add a skill
 
-A skill is a folder with one file, `SKILL.md`.
+A skill is a folder with one working file, `SKILL.md`. A `README.md` and a `LICENSE` sit beside it.
 
 ## Start
 
@@ -14,6 +14,8 @@ description: <what it does, then when to use it>
 license: MIT
 ---
 ```
+
+Put the description in double quotes if it holds a colon.
 
 3. Add a short `README.md` for people who read the folder on GitHub.
 4. Copy the repo's `LICENSE` file into the folder. The release check asks for it.
@@ -39,4 +41,4 @@ Add the skill in two places.
 sh tools/release.sh
 ```
 
-It checks the header, both listings and the leak scan. Then it rebuilds the zips.
+It checks the header, the licence file and both listings. It runs the leak scan and rebuilds the zips. It stops on any file the scan cannot read in full. It skips only `.DS_Store` files. Then it runs the tests, one of which compares each zip with its source.

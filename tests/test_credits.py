@@ -41,6 +41,10 @@ class Credits(unittest.TestCase):
     def test_in_step(self):
         self.assertEqual(run_check(ROOT), 0, 'run python3 tools/credits.py')
 
+    def test_mistyped_flag_stops(self):
+        done = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'credits.py'), '--chek'], capture_output=True, text=True)
+        self.assertEqual((done.returncode, done.stdout), (2, ''))
+
     def test_files_show_every_value(self):
         c = C.load()
         credits, readme = read(os.path.join(ROOT, 'CREDITS.md')), read(os.path.join(ROOT, 'README.md'))
@@ -81,11 +85,12 @@ class Credits(unittest.TestCase):
             self.assertNotIn('phone', text.lower())
 
     def test_places_notice(self):
-        """The places notice names the five places and never touches the licence text."""
+        """The places notice names every place and never touches the licence text."""
         c = C.load()
         self.assertTrue(c['places'])
-        for place in ('India', 'USA', 'UK', 'EU', 'Singapore'):
+        for place in ('India', 'USA', 'UK', 'EU', 'Singapore', 'Canada'):
             self.assertIn(place, c['places'], place)
+        self.assertIn('We do not offer it for use in Quebec.', c['places'])
         self.assertIn('This notice does not change the MIT licence.', c['places'])
         self.assertNotIn(c['places'], read(os.path.join(ROOT, 'LICENSE')))
         self.assertIn('Permission is hereby granted, free of charge, to any person', read(os.path.join(ROOT, 'LICENSE')))
@@ -95,6 +100,7 @@ class Credits(unittest.TestCase):
         c = dict(C.load(), places='')
         for text in (C.render_credits(c), C.render_block(c)):
             self.assertNotIn('Singapore', text)
+            self.assertNotIn('Canada', text)
 
     def test_about_line(self):
         """A filled about line sits once in README.md, right under "Made by". CREDITS.md never carries it."""

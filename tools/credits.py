@@ -104,6 +104,9 @@ def wanted(root=ROOT):
 
 
 def main(argv):
+    if [a for a in argv if a != '--check']:
+        print('usage: python3 tools/credits.py [--check]', file=sys.stderr)
+        return 2
     check = '--check' in argv
     stale = []
     for name, text in wanted().items():

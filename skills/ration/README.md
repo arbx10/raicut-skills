@@ -1,6 +1,6 @@
 # Ration: low usage mode
 
-> Made for India, the USA, the UK, the EU and Singapore only. We do not offer it for use in any other place. This notice does not change the MIT licence.
+> Made for India, the USA, the UK, the EU, Singapore and Canada only. We do not offer it for use in any other place. We do not offer it for use in Quebec. This notice does not change the MIT licence.
 
 Ration keeps your assistant lean when your plan limit is nearly spent.
 
@@ -13,7 +13,7 @@ Ration keeps your assistant lean when your plan limit is nearly spent.
 
 - One pass per deliverable, no agents and no re-reads.
 - Small research budgets: two searches and two page fetches.
-- Replies under 120 words, result first.
+- Replies under 120 words, result first. A reply that is the deliverable can run longer.
 
 ## Limits
 

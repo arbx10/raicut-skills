@@ -15,7 +15,7 @@ Choose one skill, load it and follow it. Do not draft here.
 | Offers, references, resignations, any employment matter | taar-hr |
 | Thanks, apologies, condolences, family, friends | taar-personal |
 
-If the request makes the type clear, go straight there. Pass on every detail given. If not, ask one question with these four as buttons.
+If the request makes the type clear, go straight there. Pass on every detail given. If not, ask one question with these four as buttons. Where there are no buttons, use a short numbered list.
 
 When two fit, let the subject decide:
 
@@ -23,4 +23,4 @@ When two fit, let the subject decide:
 - Ending a job is HR. Ending a contract with a company is formal.
 - Thanking a client is business. Thanking a mentor is personal.
 
-If the chosen skill is not installed, say so and name it. Then offer to draft the letter without it. Never invent a fact, and never send.
+If the chosen skill is not installed, say so and name it. Then offer to draft the letter without it. Never invent a fact. Never send, even when the user plainly asks.
