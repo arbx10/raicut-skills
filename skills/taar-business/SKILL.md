@@ -1,6 +1,6 @@
 ---
 name: taar-business
-description: "Use when the user wants a letter or formal email to a client, partner, vendor or investor: introductions, proposals, follow-ups, price changes, renewals, delays, apologies and thanks. Drafts in chat first, then offers a Word file, a PDF or a mail draft. Never sends. For notices, demands and complaints use taar-formal. For offers, references and resignations use taar-hr."
+description: "Use when the user wants a letter or formal email to a client, partner, vendor or investor: introductions, proposals, follow-ups, price changes, renewals, delays, apologies and thanks. Drafts in chat first, then offers a Word file, a PDF or a mail draft. It tells the assistant never to send. For notices, demands and complaints use taar-formal. For offers, references and resignations use taar-hr."
 license: MIT
 ---
 
@@ -33,12 +33,14 @@ Settle these points:
 - Use one form of "we" or "I" throughout. Follow the user's setting, or ask once.
 - State what the reader gains or must decide, with real figures. Know the source of each figure.
 - Make one request per letter. Give the next step, its owner and its date. If the user gave none, ask or leave it out.
-- For bad news, say it early, own the cause, then give the remedy.
+- For bad news, say it early, own the cause, then give the remedy. Flag any line that might admit fault.
 - Never describe an unbuilt feature as available.
+- State nothing about a competitor that the user cannot prove.
 - Never add a promise, a term or a date the user did not give. The user is bound by what the letter says. A plain offer to answer questions is fine.
+- Threaten only steps the sender may lawfully take and means to take. Never tie a demand to a threat of a criminal complaint, publicity or exposure. If the user wants that, leave it out and say why. A lawyer should advise before any such threat is made.
 - Never write a company name as if registered when it is not yet formed.
 - A letter that offers shares or asks for investment needs a lawyer's review first. Leave the law itself to the lawyer.
-- Mail that sells or promotes may fall under anti-spam law. That covers email, texts and direct messages, and the law differs by place. For a first contact, or mail to a list, ask where the reader is. Ask whether the reader agreed to such mail. If not, say that some places require consent first. Add the sender's name, postal address and a way to opt out. Keep the sender name and subject line true.
+- Mail that sells or promotes may fall under anti-spam law. That covers email, texts and direct messages, and the law differs by place. For a first contact, or mail to a list, ask where the reader is. Ask whether the reader agreed to such mail. If not, say that some places require consent first. There, an opt out line does not replace consent. Add the sender's name, postal address and a way to opt out. Keep the sender name and subject line true. Some places want such mail marked as an advertisement. Ask the user to check.
 - Never state what a law says from memory, in the letter or in chat. Name the topic, and say who can confirm it.
 
 ## Shapes

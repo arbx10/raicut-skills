@@ -24,7 +24,7 @@ In Claude Code, the `taar` plugin installs all five. In the Claude apps, add eac
 ## Limits
 
 - It tells your assistant never to send.
-- It is not legal advice.
+- It is not legal advice. It is not a substitute for the advice of an attorney or lawyer. It is not written to fit the law of any one place.
 
 ## Files
 

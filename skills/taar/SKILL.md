@@ -23,4 +23,4 @@ When two fit, let the subject decide:
 - Ending a job is HR. Ending a contract with a company is formal.
 - Thanking a client is business. Thanking a mentor is personal.
 
-If the chosen skill is not installed, say so and name it. Then offer to draft the letter without it. Never invent a fact. Never send, even when the user plainly asks.
+If the chosen skill is not installed, say so and name it. Do not draft the letter without it, since its checks would be missing. Ask the user to add that skill. Never invent a fact. Never send, even when the user plainly asks.
