@@ -33,11 +33,11 @@ Each skill is one folder with one plain-text file. No build step. No dependencie
 
 | Skill | What it does | Download |
 |---|---|---|
-| [lttr](skills/lttr) | Picks the right letter skill. Needs the four below. | [zip](dist/lttr.zip) |
-| [lttr-business](skills/lttr-business) | Letters to clients, partners, vendors and investors. | [zip](dist/lttr-business.zip) |
-| [lttr-formal](skills/lttr-formal) | Notices, demands, complaints and authorisations. Not legal advice. | [zip](dist/lttr-formal.zip) |
-| [lttr-hr](skills/lttr-hr) | Offers, references, resignations and other work letters. | [zip](dist/lttr-hr.zip) |
-| [lttr-personal](skills/lttr-personal) | Thanks, apologies, condolences and invitations. | [zip](dist/lttr-personal.zip) |
+| [taar](skills/taar) | Picks the right letter skill. Needs the four below. | [zip](dist/taar.zip) |
+| [taar-business](skills/taar-business) | Letters to clients, partners, vendors and investors. | [zip](dist/taar-business.zip) |
+| [taar-formal](skills/taar-formal) | Notices, demands, complaints and authorisations. Not legal advice. | [zip](dist/taar-formal.zip) |
+| [taar-hr](skills/taar-hr) | Offers, references, resignations and other work letters. | [zip](dist/taar-hr.zip) |
+| [taar-personal](skills/taar-personal) | Thanks, apologies, condolences and invitations. | [zip](dist/taar-personal.zip) |
 
 ## Install
 
@@ -55,10 +55,10 @@ Each skill is one folder with one plain-text file. No build step. No dependencie
 /plugin install livery --marketplace arbx10/raicut-skills
 /plugin install oikos --marketplace arbx10/raicut-skills
 /plugin install ration --marketplace arbx10/raicut-skills
-/plugin install lttr --marketplace arbx10/raicut-skills
+/plugin install taar --marketplace arbx10/raicut-skills
 ```
 
-The `lttr` line installs all five letter skills at once.
+The `taar` line installs all five letter skills at once.
 
 On an older version, add the marketplace first:
 
@@ -76,7 +76,7 @@ Added the old `raicut` marketplace before? Run `claude plugin marketplace remove
 1. Install oikos and fill in its blank rules with your own.
 2. Install subah. Then ask: "Run my morning triage."
 3. Say "low usage" on a busy day. Ration then keeps every reply short.
-4. Install lttr. Then say: "Write a letter to thank a client."
+4. Install taar. Then say: "Write a letter to thank a client."
 
 The templates (oikos, tuli and livery) do little until you fill them in.
 

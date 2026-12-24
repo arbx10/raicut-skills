@@ -1,10 +1,10 @@
 ---
-name: lttr-hr
-description: "Use when the user is hiring, vouching for someone, confirming employment, resigning or changing a role: offers, references, recommendations, experience letters, resignations, promotions, pay changes, warnings and end-of-employment letters. Drafts in chat first, then offers a Word file, a PDF or a mail draft. Never sends. For contract notices outside employment use lttr-formal."
+name: taar-hr
+description: "Use when the user is hiring, vouching for someone, confirming employment, resigning or changing a role: offers, references, recommendations, experience letters, resignations, promotions, pay changes, warnings and end-of-employment letters. Drafts in chat first, then offers a Word file, a PDF or a mail draft. Never sends. For contract notices outside employment use taar-formal."
 license: MIT
 ---
 
-# LTTR: employment letters
+# TAAR: employment letters
 
 This letter affects someone's job. Every statement must be true, fair and provable.
 

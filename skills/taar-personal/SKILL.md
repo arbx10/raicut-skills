@@ -1,10 +1,10 @@
 ---
-name: lttr-personal
-description: "Use when the user wants to say something heartfelt or delicate to a person: thanks, apologies, condolences, congratulations, invitations, farewells, or letters to family, friends and mentors. Drafts in chat first, then offers a Word file, a PDF or a mail draft. Never sends. For business contacts use lttr-business. For references and resignations use lttr-hr."
+name: taar-personal
+description: "Use when the user wants to say something heartfelt or delicate to a person: thanks, apologies, condolences, congratulations, invitations, farewells, or letters to family, friends and mentors. Drafts in chat first, then offers a Word file, a PDF or a mail draft. Never sends. For business contacts use taar-business. For references and resignations use taar-hr."
 license: MIT
 ---
 
-# LTTR: personal letters
+# TAAR: personal letters
 
 Write a letter that could only come from this sender to this reader. The user's own memories and words matter more than polish.
 

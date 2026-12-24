@@ -1,13 +1,12 @@
-# lttr-hr: employment letters
+# taar-personal: personal letters
 
 > Made for India, the USA, the UK, the EU and Singapore only. We do not offer it for use in any other place. This notice does not change the MIT licence.
 
-One of the five LTTR skills. LTTR is "letter" with the vowels taken out.
+One of the five TAAR skills. Taar is Hindi for telegram, the old express letter.
 
 ## Use it when
 
-- You hire, promote, warn or say goodbye to someone at work.
-- You write a reference, or you resign.
+- You thank, console, congratulate, invite or say sorry to someone.
 
 ## What it needs
 
