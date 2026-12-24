@@ -23,7 +23,7 @@ In Claude Code, the `taar` plugin installs all five. In the Claude apps, add eac
 
 ## Limits
 
-- It never sends anything.
+- It tells your assistant never to send.
 - It is not legal advice.
 
 ## Files

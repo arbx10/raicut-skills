@@ -58,7 +58,7 @@ Each skill is one folder. The skill itself is one plain-text file, `SKILL.md`. N
 /plugin install taar --marketplace arbx10/raicut-skills
 ```
 
-The `taar` line installs all five letter skills at once.
+The `taar` line installs all five letter skills at once. Install `taar`, or single letter skills, not both.
 
 On an older version, add the marketplace first:
 
@@ -112,7 +112,7 @@ Subah reads your own calendar, mail and notes, through tools you connect. It sto
 ## Sister repo
 
 [RANG](https://github.com/arbx10/ffs) holds three open skills: FDS, HEX and TTKL.
-It casts a full design system from a name and one colour, with every text pair checked for contrast.
+HEX casts a full design system from a name and one colour. It checks a fixed list of colour pairs for contrast.
 
 ## Contributing
 

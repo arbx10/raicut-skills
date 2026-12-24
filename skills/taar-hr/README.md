@@ -12,7 +12,8 @@ One of the five TAAR skills. Taar is Hindi for telegram, the old express letter.
 ## What it needs
 
 - Your facts: names, dates, amounts and any past letters.
-- For files or mail drafts, an assistant that can make files or reach your mail.
+- For files or mail drafts: an assistant that makes files or reaches your mail.
+- It tells your assistant to search your connected notes, mail and files first.
 
 ## What you get
 
@@ -22,10 +23,11 @@ One of the five TAAR skills. Taar is Hindi for telegram, the old express letter.
 
 ## Limits
 
-- It never sends anything.
-- It never fills a gap with a guess. It asks.
+- It tells your assistant never to send. You send, after you have checked.
+- It tells your assistant to ask, not guess. A gap it cannot fill stays in [square brackets]. Check every fact before you sign.
 - It is not legal advice. Have a lawyer check any letter with legal effect.
-- Letters hold other people's personal data. If you use this for work, data protection law where you live may apply to your use.
+- It drafts letters. It does not choose who is hired, warned or dismissed.
+- Letters hold other people's personal data. At work, data protection law may apply to your use.
 
 ## Files
 
