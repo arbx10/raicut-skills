@@ -39,7 +39,7 @@ Follow your counsel's wording for TM and the registered symbol. Never guess a ma
 
 ## Updating a system
 
-Edit the design system page in place. Old versions stay in its history. Add a changelog line here and fix the table.
+Only when the user asks. If the page is shared or public, say so and wait for a yes. Edit the page in place. Old versions stay in its history. Add a changelog line here and fix the table.
 
 ## Changelog
 

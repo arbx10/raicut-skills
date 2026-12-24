@@ -41,6 +41,10 @@
 - A word list that starts with a byte order mark keeps its first word.
 - The leak scan stops on a word list saved as UTF-16 or UTF-32.
 - The leak scan now reads file names that are not UTF-8.
+- The leak scan stops when `grep` fails. Before, a failed search read as clean.
+- The leak scan finds US social security numbers. Spaces around a word in the private list no longer hide it.
+- The same files now always give the same zip, byte for byte. A mistyped flag no longer rewrites the credits.
+- Livery edits a design system page only when asked. It waits for a yes when the page is shared or public.
 - A strict scan skips `.DS_Store` files and names each one. Tests check that they never ship.
 - The packer stops on backup files. A `.DS_Store` file no longer breaks the tests.
 - A release that stops after packing says how to restore the zips.
