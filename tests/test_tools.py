@@ -98,6 +98,24 @@ class LeakScan(unittest.TestCase):
         self.assertIn('a.bin', strict.stdout)
         self.assertNotIn('clean', strict.stdout)
 
+    def test_python_cache_is_read(self):
+        # Text under a folder or a file named __pycache__ is read. Only real cache files are skipped, and named.
+        mail = 'jo' + AT + 'example.org'
+        for name in ('a/__pycache__/notes.md', 'b/__pycache__'):
+            with self.subTest(name):
+                path = self.put(name, 'x ' + mail + ' y\n')
+                self.assertEqual(self.scan().returncode, 1)
+                self.assertEqual(self.scan(STRICT='1').returncode, 1)
+                os.remove(path)
+        self.put('x/__pycache__/a.cpython-313.pyc', b'\x00\x01\x02')
+        done = self.scan(STRICT='1')
+        self.assertEqual(done.returncode, 0, done.stdout)
+        self.assertEqual(done.stdout.count('SKIPPED (Python cache, never shipped): ./x/__pycache__/a.cpython-313.pyc\n'), 1)
+        self.put('x/a.pyc', b'\x00')
+        done = self.scan(STRICT='1')
+        self.assertEqual(done.returncode, 1)
+        self.assertIn('FOUND: files the scan could not read in full\n./x/a.pyc', done.stdout)
+
     def test_strict_skips_finder(self):
         self.put('x/.DS_Store', b'\x00\x00\x00\x01Bud1\x00')
         done = self.scan(STRICT='1')

@@ -7,6 +7,7 @@
 # Optional: ALLOW='a fixed string' (lines holding it pass the private list; one string per line).
 # Optional: STRICT=1 (a file it could not read in full makes the scan exit 1).
 # A strict scan skips files named .DS_Store and names each one. Git ignores them and no zip holds them.
+# It skips Python cache files (__pycache__/*.pyc) the same way. Any other file in such a folder is read.
 # The email and phone in credits.json at the scanned root pass: they are the author's public credits.
 # Exit codes: 0 clean, 1 something found, 2 the scan could not run or finish.
 
@@ -36,12 +37,12 @@ fi
 
 dir="${1:-.}"
 case $dir in -*) dir="./$dir" ;; esac
-cd "$dir" || { echo "leak scan: no such folder: $dir" >&2; exit 2; }
+CDPATH= cd "$dir" > /dev/null || { echo "leak scan: no such folder: $dir" >&2; exit 2; }
 found=0
 
-# Every file to read, bar .git, the built zips and Python's cache.
+# Every file to read, bar .git and the built zips. Python's cache is read too.
 files() {
-    find . \( -path ./.git -o -path ./dist -o -name __pycache__ \) -prune -o -type f "$@"
+    find . \( -path ./.git -o -path ./dist \) -prune -o -type f "$@"
 }
 
 # A folder that find cannot enter goes unread, so stop. Later calls to find feed grep, which hides this.
@@ -123,7 +124,8 @@ skipped=$(files -exec sh -c 'for f; do tr -d "\000" < "$f" | cmp -s - "$f" || pr
 # Finder leaves .DS_Store files. Tests check that git ignores them and that no zip holds one.
 if [ "${STRICT:-}" = 1 ]; then
     printf '%s\n' "$skipped" | LC_ALL=C sed -n '/\/\.DS_Store$/s/^/SKIPPED (Finder file, never shipped): /p'
-    skipped=$(printf '%s\n' "$skipped" | LC_ALL=C grep -v '/\.DS_Store$')
+    printf '%s\n' "$skipped" | LC_ALL=C sed -n '/\/__pycache__\/[^/]*\.pyc$/s/^/SKIPPED (Python cache, never shipped): /p'
+    skipped=$(printf '%s\n' "$skipped" | LC_ALL=C grep -v -e '/\.DS_Store$' -e '/__pycache__/[^/]*\.pyc$')
 fi
 if [ -n "$skipped" ] && [ "${STRICT:-}" = 1 ]; then
     printf '%s\n%s\n\n' "FOUND: files the scan could not read in full" "$skipped"
