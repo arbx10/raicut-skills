@@ -19,7 +19,7 @@ Never invent a name, date, amount, address or event. A gap stays a question. Ask
 Settle these points:
 
 - Who is writing: the employer, a referee or the employee.
-- The person's full name as they use it, role, team and dates. Use the pronouns the user used. If there are none, ask, or write around them.
+- The person's full name as they use it, role, team and dates. Use the pronouns the user used. If there are none, write around them.
 - The organisation's exact name, and whether it is formed yet. If it is not, stop before drafting an offer and ask which route. One route is to wait until it is formed. The other is a letter of intent, for a lawyer to check. Never write the offer as if the company exists.
 - Who has authority to sign.
 - The country, state or province of work, since employment law varies.
