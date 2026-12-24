@@ -52,11 +52,19 @@ class LeakScan(unittest.TestCase):
                 self.assertEqual(self.scan().returncode, 1)
 
     def test_credits_pass_alone(self):
-        mail, phone = 'jo' + AT + 'example.org', '+91 00000 ' + '00000'
+        # A mail address and a phone in credits.json pass when they stand alone. Made-up values stand in here.
+        mail, phone = 'jo' + AT + 'example.org', '+1 415 ' + '555 2671'
         self.put('credits.json', json.dumps({'name': 'Jo', 'email': mail, 'phone': phone}, indent=2) + '\n')
         self.put('a.md', '<%s> %s %s.\n%s, %s\n' % (mail, mail, mail, phone, phone))
         self.assertEqual(self.scan().returncode, 0, self.scan().stdout)
         for text in ('x' + mail, mail + '.example.org', phone + '99999'):
+            with self.subTest(text):
+                self.put('a.md', text + '\n')
+                self.assertEqual(self.scan().returncode, 1)
+
+    def test_no_credits_no_pass(self):
+        self.put('credits.json', json.dumps({'name': 'Jo', 'email': '', 'phone': ''}, indent=2) + '\n')
+        for text in ('jo' + AT + 'example.org', '+1 415 ' + '555 2671'):
             with self.subTest(text):
                 self.put('a.md', text + '\n')
                 self.assertEqual(self.scan().returncode, 1)
