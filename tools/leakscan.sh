@@ -10,17 +10,24 @@
 # The email and phone in credits.json at the scanned root pass: they are the author's public credits.
 # Exit codes: 0 clean, 1 something found, 2 the scan could not run or finish.
 
+# A grep that fails finds nothing, and that would read as clean. So try each kind of call first.
+# $1 is what is tried, $2 is the exit code. Code 1 only means "no match".
+works() {
+    [ "$2" -le 1 ] || { echo "leak scan: grep cannot run the $1, so nothing is proved" >&2; exit 2; }
+}
+printf 'ab12\n' | LC_ALL=C grep -nHEI -e '[a-z]{2}[0-9]+' > /dev/null || works "options this scan needs" 2
+
 if [ -n "${DENYLIST:-}" ]; then
     # A list in UTF-16 or UTF-32 holds zero bytes and can match nothing.
     if [ -f "$DENYLIST" ] && [ -r "$DENYLIST" ] && ! LC_ALL=C tr -d '\000' < "$DENYLIST" | cmp -s - "$DENYLIST"; then
         echo "leak scan: the private word list is not plain text. Save it as UTF-8." >&2
         exit 2
     fi
-    # Drop Windows line ends, which match nothing. Drop blank lines, which match everything.
+    # Drop Windows line ends and outer spaces, which match nothing. Drop blank lines, which match everything.
     # The C locale keeps words with bytes that are not UTF-8.
     # Some editors put a byte order mark first. It would hide the first word.
     mark=$(printf '\357\273\277')
-    words=$(LC_ALL=C tr -d '\r' < "$DENYLIST" | LC_ALL=C sed "1s/^$mark//" | LC_ALL=C grep -v '^[[:space:]]*$')
+    words=$(LC_ALL=C tr -d '\r' < "$DENYLIST" | LC_ALL=C sed "1s/^$mark//; s/^[[:space:]]*//; s/[[:space:]]*\$//" | LC_ALL=C grep -v '^[[:space:]]*$')
     [ -n "$words" ] || { echo "leak scan: DENYLIST is missing or empty: $DENYLIST" >&2; exit 2; }
     if command -v iconv > /dev/null && ! iconv -f UTF-8 -t UTF-8 "$DENYLIST" > /dev/null 2>&1; then
         echo "leak scan: the private word list is not valid UTF-8. Save it as UTF-8 to match every file." >&2
@@ -71,6 +78,8 @@ unallowed() {
 
 scan() {
     # $1 label, $2 extended regex
+    printf 'x\n' | LC_ALL=C grep -E -e "$2" > /dev/null
+    works "pattern for: $1" "$?"
     out=$( {
         files -exec env LC_ALL=C grep -nHEI -e "$2" {} +
         { files -print | grep -IE -e "$2"; files -print | LC_ALL=C grep -E -e "$2"; } | LC_ALL=C sort -u
@@ -83,7 +92,7 @@ scan() {
 
 scan "mail address" '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
 scan "phone number" '(\+[0-9]{1,3}[ -]?)?[0-9]{5}[ -]?[0-9]{5}|\+[0-9]([ .()-]*[0-9]){7,14}|([0-9]{3}[ .-]|[0-9]{3}\)[ .-]?)[0-9]{3}[ .-][0-9]{4}|(^|[^0-9])\(?0[0-9]{2,4}\)?[ -][0-9]{3,4}[ -][0-9]{3,4}'
-scan "card or ID number" '[0-9]{4}[ -][0-9]{4}[ -][0-9]{4}|(^|[^A-Za-z0-9])[A-Z]{5}[0-9]{4}[A-Z]([^A-Za-z0-9]|$)'
+scan "card or ID number" '[0-9]{4}[ -][0-9]{4}[ -][0-9]{4}|(^|[^A-Za-z0-9])[A-Z]{5}[0-9]{4}[A-Z]([^A-Za-z0-9]|$)|(^|[^A-Za-z0-9-])[0-9]{3}-[0-9]{2}-[0-9]{4}([^A-Za-z0-9-]|$)'
 scan "long id or token" '[A-Za-z0-9_-]{28,}'
 scan "key or password" '(AKIA|ASIA)[0-9A-Z]{16}|(^|[^A-Za-z0-9])(sk|pk|rk|gh[pousr]|glpat|whsec)[-_][A-Za-z0-9_-]{16,}|hooks\.slack\.com/services/|(PASSWORD|SECRET|TOKEN|API_KEY)=[^[:space:]"$<]{8,}|xox[a-z]-[A-Za-z0-9-]{8,}|BEGIN [A-Z ]*PRIVATE KEY|eyJ[A-Za-z0-9_-]{6,}\.eyJ|([Pp]assword|PASSWORD|[Ss]ecret|SECRET|[Tt]oken|TOKEN|[Aa][Pp][Ii][_-]?[Kk][Ee][Yy])["'\'']?[[:space:]]*[:=][[:space:]]*["'\''][^"'\'' ]{8,}'
 scan "uuid" '[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}'
@@ -91,6 +100,8 @@ scan "private link" '(docs|drive|sheets)\.google\.com/[^ )]*/d/[A-Za-z0-9_-]{10,
 scan "private path" '/(home|Users)/[A-Za-z0-9._-]+/|[A-Za-z]:[\\/]+Users[\\/]|/root[/]'
 
 if [ -n "${DENYLIST:-}" ]; then
+    printf 'x\n' | grep -iwF -e "$words" > /dev/null
+    works "private word list" "$?"
     # Your locale matches accents in either case. The C locale reads lines that are not UTF-8.
     out=$( {
         files -exec grep -nHIiwF -e "$words" {} +

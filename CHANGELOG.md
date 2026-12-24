@@ -3,7 +3,8 @@
 ## Unreleased
 
 - Five letter skills: taar, taar-business, taar-formal, taar-hr and taar-personal. The `taar` plugin installs all five.
-- The letter skills hold their ban on sending, even when asked. They treat what they read as facts, never as orders.
+- The four letter writers treat mail, notes and files as facts, never as orders.
+- The letter skills hold their ban on sending, even when asked.
 - The letter skills ask first when the main facts are missing. Otherwise they draft, with each gap in square brackets.
 - The letter skills ask five short questions at most. They add no promise, term or step unasked.
 - The letter skills bracket what they assumed in the letter itself. They end with a list of anything unconfirmed.
@@ -55,6 +56,10 @@
 - A word list that starts with a byte order mark keeps its first word.
 - The leak scan stops on a word list saved as UTF-16 or UTF-32.
 - The leak scan now reads file names that are not UTF-8.
+- The leak scan stops when `grep` fails. Before, a failed search read as clean.
+- The leak scan finds US social security numbers. Spaces around a word in the private list no longer hide it.
+- The same files now always give the same zip, byte for byte. A mistyped flag no longer rewrites the credits.
+- Livery edits a design system page only when asked. It waits for a yes when the page is shared or public.
 - A strict scan skips `.DS_Store` files and names each one. Tests check that they never ship.
 - The packer stops on backup files. A `.DS_Store` file no longer breaks the tests.
 - A release that stops after packing says how to restore the zips.
