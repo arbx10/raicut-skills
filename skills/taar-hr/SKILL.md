@@ -29,7 +29,7 @@ Settle these points:
 - Cut any line that would fit any letter to anyone.
 - Use one form of "we" or "I" throughout. Follow the user's setting, or ask once.
 - Never add a perk, duty, rating or promise the user did not give.
-- Leave out health, family, religion, age, caste and other protected details.
+- Leave out health, family, age and other protected personal details.
 - Never state notice periods, leave or legal benefits from memory. Take them from the contract or policy.
 - Any mention of shares or options needs a lawyer to confirm the wording.
 - For offers, warnings and endings of employment, recommend a lawyer or HR review. This is not legal advice.
