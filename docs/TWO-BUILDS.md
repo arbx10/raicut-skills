@@ -26,6 +26,7 @@ Run `sh tools/release.sh`. It rebuilds the zips and runs the leak scan.
 It stops on any file the scan cannot read in full. A picture is one such file.
 The scan alone only lists such files. Set `STRICT=1` to make it stop on them too.
 A strict scan skips files named `.DS_Store`, and names each one.
+It does the same for `.pyc` files in a `__pycache__` folder.
 Git ignores those files, and no zip holds one.
 
 The scan flags mail addresses, phone numbers, card numbers and ID numbers.

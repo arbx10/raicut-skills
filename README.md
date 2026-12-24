@@ -78,14 +78,14 @@ Added the old `raicut` marketplace before? Run `claude plugin marketplace remove
 3. Say "low usage" on a busy day. Ration then keeps replies short.
 4. Install taar. Then say: "Write a letter to thank a client."
 
-The templates (oikos, tuli and livery) do little until you fill them in.
+The templates (oikos, tuli and livery) ship with example rules. Oikos and tuli follow them until you replace them.
 
 ## Fork it
 
 1. Fork this repository on GitHub.
 2. Change the skills, or add your own with [docs/ADD-A-SKILL.md](docs/ADD-A-SKILL.md).
 3. Keep personal facts in a private build. See [docs/TWO-BUILDS.md](docs/TWO-BUILDS.md).
-4. Run `sh tools/release.sh` before you push. It runs the leak scan, rebuilds the zips, then runs the tests. It stops on any file the scan cannot read in full. It skips only `.DS_Store` files.
+4. Run `sh tools/release.sh` before you push. It runs the leak scan, rebuilds the zips, then runs the tests. It stops on any file the scan cannot read in full. It skips only `.DS_Store` files and Python cache files.
 
 ## Two builds
 

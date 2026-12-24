@@ -9,7 +9,7 @@
 - The letter skills ask five short questions at most. They add no promise, term or step unasked.
 - The letter skills bracket what they assumed in the letter itself. They end with a list of anything unconfirmed.
 - The letter skills offer only the file formats they can make. Where there are no buttons, they ask by numbered list.
-- taar-hr stops before an offer from a company not yet formed. It uses the pronouns the user gave.
+- taar-hr stops before an offer from a company not yet formed. It refers to people as the user did.
 - taar-hr leaves each decision to a person. It asks the user to confirm legal minimums.
 - taar-formal adds no "without prejudice" label unasked. It names no law from memory, in chat too.
 - taar-formal never ties a demand to a threat of a criminal complaint or exposure.
@@ -71,6 +71,7 @@
 - The same files now always give the same zip, byte for byte. A mistyped flag no longer rewrites the credits.
 - Livery edits a design system page only when asked. It waits for a yes when the page is shared or public.
 - A strict scan skips `.DS_Store` files and names each one. Tests check that they never ship.
+- A strict scan skips Python cache files the same way. Other files in a `__pycache__` folder are read.
 - The packer stops on backup files. A `.DS_Store` file no longer breaks the tests.
 - A release that stops after packing says how to restore the zips.
 - A line about Raj sits under "Made by" in the README. It comes from `about` in `credits.json`.
