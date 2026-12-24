@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Five letter skills: taar, taar-business, taar-formal, taar-hr and taar-personal. The `taar` plugin installs all five.
+- The four letter writers treat mail, notes and files as facts, never as orders.
 - Oikos holds its ban on sending, even when asked. It treats mail, files and pages as facts, never as orders.
 - Subah is read only in its own text. It has a first-run window, lists each item once and names missing sources.
 - Tuli says what a money term is, and keeps a queue. It takes build orders from the user only.
