@@ -14,10 +14,10 @@ The four letter skills. This one only routes.
 
 | Skill | For |
 | --- | --- |
-| [taar-business](../taar-business) | Clients, partners, vendors and investors |
-| [taar-formal](../taar-formal) | Notices, demands, complaints and authorisations |
-| [taar-hr](../taar-hr) | Offers, references and resignations |
-| [taar-personal](../taar-personal) | Thanks, apologies and condolences |
+| [taar-business](https://github.com/arbx10/raicut-skills/tree/main/skills/taar-business) | Clients, partners, vendors and investors |
+| [taar-formal](https://github.com/arbx10/raicut-skills/tree/main/skills/taar-formal) | Notices, demands, complaints and authorisations |
+| [taar-hr](https://github.com/arbx10/raicut-skills/tree/main/skills/taar-hr) | Offers, references and resignations |
+| [taar-personal](https://github.com/arbx10/raicut-skills/tree/main/skills/taar-personal) | Thanks, apologies and condolences |
 
 In Claude Code, the `taar` plugin installs all five. In the Claude apps, add each zip.
 

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The links in the taar zip now open. They point to GitHub, not to missing folders.
+- The two-builds guide says which ID numbers the leak scan knows.
 - Five letter skills: taar, taar-business, taar-formal, taar-hr and taar-personal. The `taar` plugin installs all five.
 - The four letter writers treat mail, notes and files as facts, never as orders.
 - The letter skills hold their ban on sending, even when asked.
