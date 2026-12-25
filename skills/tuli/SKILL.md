@@ -74,7 +74,7 @@ List your own shapes here. Examples:
 
 ## 7. Facts settled
 
-Keep a dated list of settled facts here. Later lines win.
+A fact is settled only on the user's yes in chat. Until then, mark it unconfirmed, in your notes too. Keep a dated list of settled facts here. Later lines win.
 
 ## 8. Retired wording
 

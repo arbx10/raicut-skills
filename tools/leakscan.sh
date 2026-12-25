@@ -1,7 +1,9 @@
 #!/bin/sh
-# Leak scan for a public skills repo. POSIX sh, find, grep, sed, sort and iconv. No dependencies.
+# Leak scan for a public skills repo. POSIX sh, find, grep, sed, sort, iconv and Python 3. No packages.
 # Usage: sh tools/leakscan.sh [dir]
 # Reads every file name and every text file.
+# Reads each line twice: as typed, and as a reader sees it (tools/fold.py). So an odd space, an odd hyphen,
+# an HTML entity or a coded link target hides nothing.
 # Leaves out .git, Python caches and the dist folder at the top.
 # Optional: DENYLIST=/private/words.txt (one word or phrase per line, case ignored).
 # Optional: ALLOW='a fixed string' (lines holding it pass the private list; one string per line).
@@ -35,6 +37,8 @@ if [ -n "${DENYLIST:-}" ]; then
     fi
 fi
 
+case $0 in */*) fold=$(CDPATH= cd "${0%/*}" && pwd)/fold.py ;; *) fold=$(pwd)/fold.py ;; esac
+
 dir="${1:-.}"
 case $dir in -*) dir="./$dir" ;; esac
 CDPATH= cd "$dir" > /dev/null || { echo "leak scan: no such folder: $dir" >&2; exit 2; }
@@ -50,6 +54,11 @@ walk() {
     files -print > /dev/null || { echo "leak scan: could not walk every folder, so nothing is proved" >&2; exit 2; }
 }
 walk
+
+# The lines and names that read differently once odd characters are made plain. A failure here must not read as clean.
+folded=$(files -exec python3 -I "$fold" {} +) || {
+    echo "leak scan: python3 could not run fold.py on every file, so nothing is proved" >&2; exit 2
+}
 
 # Read one value from credits.json (one key per line), escaped for sed.
 credit() {
@@ -84,6 +93,7 @@ scan() {
     out=$( {
         files -exec env LC_ALL=C grep -nHEI -e "$2" {} +
         { files -print | grep -IE -e "$2"; files -print | LC_ALL=C grep -E -e "$2"; } | LC_ALL=C sort -u
+        printf '%s\n' "$folded" | LC_ALL=C grep -aE -e "$2"
     } | unallowed "$2")
     if [ -n "$out" ]; then
         printf '%s\n%s\n\n' "FOUND: $1" "$out"
@@ -92,7 +102,7 @@ scan() {
 }
 
 scan "mail address" '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
-scan "phone number" '(\+[0-9]{1,3}[ -]?)?[0-9]{5}[ -]?[0-9]{5}|\+[0-9]([ .()-]*[0-9]){7,14}|([0-9]{3}[ .-]|[0-9]{3}\)[ .-]?)[0-9]{3}[ .-][0-9]{4}|(^|[^0-9])\(?0[0-9]{2,4}\)?[ -][0-9]{3,4}[ -][0-9]{3,4}'
+scan "phone number" '(\+[0-9]{1,3}[ -]?)?[0-9]{5}[ -]?[0-9]{5}|\+[0-9]([ .()-]*[0-9]){7,14}|([0-9]{3}[ .-]|[0-9]{3}\)[ .-]?)[0-9]{3}[ .-][0-9]{4}|(^|[^0-9])\(?0[0-9]{2,4}\)?[ -][0-9]{3,4}[ -][0-9]{3,4}|(wa\.me/|[?&]phone=|(^|[^A-Za-z])(tel|sms):)\+?[0-9]([ .()-]{0,2}[0-9]){7,14}'
 scan "card or ID number" '[0-9]{4}[ -][0-9]{4}[ -][0-9]{4}|(^|[^A-Za-z0-9])[A-Z]{5}[0-9]{4}[A-Z]([^A-Za-z0-9]|$)|(^|[^A-Za-z0-9-])[0-9]{3}-[0-9]{2}-[0-9]{4}([^A-Za-z0-9-]|$)'
 scan "long id or token" '[A-Za-z0-9_-]{28,}'
 scan "key or password" '(AKIA|ASIA)[0-9A-Z]{16}|(^|[^A-Za-z0-9])(sk|pk|rk|gh[pousr]|glpat|whsec)[-_][A-Za-z0-9_-]{16,}|hooks\.slack\.com/services/|(PASSWORD|SECRET|TOKEN|API_KEY)=[^[:space:]"$<]{8,}|xox[a-z]-[A-Za-z0-9-]{8,}|BEGIN [A-Z ]*PRIVATE KEY|eyJ[A-Za-z0-9_-]{6,}\.eyJ|([Pp]assword|PASSWORD|[Ss]ecret|SECRET|[Tt]oken|TOKEN|[Aa][Pp][Ii][_-]?[Kk][Ee][Yy])["'\'']?[[:space:]]*[:=][[:space:]]*["'\''][^"'\'' ]{8,}'
@@ -109,6 +119,7 @@ if [ -n "${DENYLIST:-}" ]; then
         files -print | grep -IiwF -e "$words"
         files -exec env LC_ALL=C grep -nHIiwF -e "$words" {} +
         files -print | LC_ALL=C grep -iwF -e "$words"
+        printf '%s\n' "$folded" | LC_ALL=C grep -aiwF -e "$words"
     } | LC_ALL=C sort -u)
     # A blank line would match every hit, so blank lines go here too.
     pass=$(printf '%s\n' "${ALLOW:-}" | grep -v '^[[:space:]]*$')
