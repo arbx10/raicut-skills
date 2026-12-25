@@ -73,6 +73,42 @@ class LeakScan(unittest.TestCase):
         self.put('a.md', '21 Dec 2026, 2026-12-21, 1080 by 1920, version 1.2.3, INR 2,55,000, WCAG 2.1\n')
         self.assertEqual(self.scan().returncode, 0, self.scan().stdout)
 
+    def hits(self, samples, want):
+        """A tilde splits each sample, so the scan stays clean on this file."""
+        for text in samples:
+            with self.subTest(ascii(text)):
+                self.put('a.md', 'x ' + text.replace('~', '') + ' y\n')
+                self.assertEqual(self.scan().returncode, want)
+
+    def test_odd_spaces_and_hyphens(self):
+        gaps = ('\u00a0', '\u2009', '\u202f', '\u200b', '\u00ad', '\u2028', ' \u00a0 ', '&nbsp;', '&#160;', '&#xA0;', '&amp;nbsp;', '<wbr>')
+        self.hits(['987~65%s432~10' % g for g in gaps], 1)
+        self.hits(['415~%s555~%s2671' % (h, h) for h in ('\u2010', '\u2011', '\u2013', '\u2212', '\uff0d', '&#8209;', '&#45;')], 1)
+        self.hits(('\uff19\uff18\uff17\uff16\uff15~\uff14\uff13\uff12\uff11\uff10', '\u096f\u096e\u096d\u096c\u096b \u096a\u0969\u0968\u0967\u0966'), 1)
+        self.hits(('jo&#64;~example.org', 'jo&commat;~example.org', 'jo\u200b~@example.org', 'jo\uff20~example.org'), 1)
+
+    def test_link_targets_are_read(self):
+        self.hits(('[a](tel:%2B1415~5552671)', '[a](tel:9123-~4567)', '[a](https://wa.me/6512~3456)', '<a href="mailto:jo%40~example.org">',
+                   '[a](https://docs.google.com%2Fdocument%2Fd%2F1abc~defghijk)'), 1)
+
+    def test_typeset_text_passes(self):
+        self.hits(('2019\u20132024, 10\u201315 px, 1080\u00a0by\u00a01920', '50&nbsp;000 to 75&nbsp;000', '\u20b91,20,000 \u2013 \u20b92,55,000', '2026\u201112\u201123',
+                   'width: 50%25; url(%23grad)', '"%-14s %02d %5d%%"', 'https://example.org/a%20b?x=1%2C2', '12345\t67890'), 0)
+
+    def test_failed_fold_stops_it(self):
+        stub = os.path.dirname(self.put('bin/python3', '#!/bin/sh\nexit 1\n'))
+        os.chmod(os.path.join(stub, 'python3'), 0o755)
+        done = self.scan(PATH=stub + os.pathsep + os.environ['PATH'])
+        self.assertEqual((done.returncode, 'clean' in done.stdout), (2, False), done.stderr)
+
+    def test_private_word_odd_space(self):
+        with tempfile.TemporaryDirectory() as t:
+            words = os.path.join(t, 'words.txt')
+            with open(words, 'w', encoding='utf-8') as f:
+                f.write('Acme Plan\n')
+            self.put('a.md', 'the Acme\u00a0Plan is here\n')
+            self.assertEqual(self.scan(DENYLIST=words).returncode, 1)
+
     def test_every_file_is_read(self):
         leak = 'jo' + AT + 'example.org'
         for name, text in (('x/dist/a.md', leak), ('x/leakscan.sh', leak), (leak + '.txt', 'hi')):
@@ -381,6 +417,51 @@ class Release(unittest.TestCase):
         self.write('skills', 'tuli', 'Private.md')
         done = subprocess.run(['sh', 'tools/pack.sh'], cwd=self.dir, capture_output=True, text=True)
         self.assertEqual((done.returncode, os.path.exists(self.path('dist', 'tuli.zip'))), (1, False), done.stdout)
+
+    def pack(self):
+        done = subprocess.run(['sh', 'tools/pack.sh'], cwd=self.dir, capture_output=True, text=True, errors='replace')
+        return done.returncode, done.stdout + done.stderr
+
+    def test_only_listed_files_ship(self):
+        for name in ('notes.txt', 'node_modules/a.md', '__pycache__/a.md', 'SKILL.md~', 'a b.md', 'caf\u00e9.md'):
+            with self.subTest(name):
+                self.write('skills', 'tuli', *name.split('/'))
+                code, out = self.pack()
+                self.assertEqual((code, 'not in tools/ship.txt' in out), (1, True), out)
+                self.assertFalse(os.path.exists(self.path('dist')))
+                os.remove(self.path('skills', 'tuli', *name.split('/')))
+        self.assertEqual(self.pack()[0], 0)
+
+    def test_line_end_in_a_name(self):
+        """zip reads one name on each line. The second half of this name is a file outside the repo."""
+        outside = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, outside)
+        with open(os.path.join(outside, 'a.txt'), 'w', encoding='utf-8') as f:
+            f.write('private\n')
+        self.write('skills', 'tuli', 'x\n' + outside, 'a.txt')
+        code, out = self.pack()
+        self.assertEqual((code, 'control character' in out, os.path.exists(self.path('dist'))), (1, True, False), out)
+
+    def test_screen_codes_stay_out(self):
+        self.write('skills', 'tuli', 'a\x1b[31m.md')
+        code, out = self.pack()
+        self.assertEqual((code, '\x1b' in out, 'a?[31m.md' in out), (1, False, True))
+
+    def test_bad_list_stops(self):
+        with open(self.path('tools', 'ship.txt'), encoding='utf-8') as f:
+            good = f.read()
+        self.write('skills', 'tuli', '.env')
+        for line, why in (('../LICENSE', 'not plain paths'), ('tuli/../../x', 'not plain paths'), ('/etc/x', 'not plain paths'), ('tuli/.env', 'not plain paths'),
+                          ('tuli/SKILL.md', 'there twice'), ('tuli/gone.md', '.env')):
+            with self.subTest(line):
+                with open(self.path('tools', 'ship.txt'), 'w', encoding='utf-8') as f:
+                    f.write(good + line + '\n')
+                code, out = self.pack()
+                self.assertEqual((code, why in out), (1, True), out)
+        os.remove(self.path('skills', 'tuli', '.env'))
+        self.assertIn('but not in skills/', self.pack()[1])
+        os.remove(self.path('tools', 'ship.txt'))
+        self.assertIn('ship.txt is missing', self.pack()[1])
 
     def test_same_files_same_bytes(self):
         zips = []
