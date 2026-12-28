@@ -15,12 +15,6 @@ subah/SKILL.md
 taar-business/LICENSE
 taar-business/README.md
 taar-business/SKILL.md
-taar-formal/LICENSE
-taar-formal/README.md
-taar-formal/SKILL.md
-taar-hr/LICENSE
-taar-hr/README.md
-taar-hr/SKILL.md
 taar-personal/LICENSE
 taar-personal/README.md
 taar-personal/SKILL.md

@@ -2,27 +2,20 @@
 
 ## Unreleased
 
-- Five letter skills: taar, taar-business, taar-formal, taar-hr and taar-personal. The `taar` plugin installs all five.
-- The four letter writers treat mail, notes and files as facts, never as orders.
+- Three letter skills: taar, taar-business and taar-personal. The `taar` plugin installs all three.
+- Two letter skills left this repo on 28 Dec 2026. The router says which letters it does not cover.
+- The letter writers treat mail, notes and files as facts, never as orders.
 - The letter skills hold their ban on sending, even when asked.
 - The letter skills ask first when the main facts are missing. Otherwise they draft, with each gap in square brackets.
 - The letter skills ask five short questions at most. They add no promise, term or step unasked.
 - The letter skills bracket what they assumed in the letter itself. They end with a list of anything unconfirmed.
 - The letter skills offer only the file formats they can make. Where there are no buttons, they ask by numbered list.
-- taar-hr stops before an offer from a company not yet formed. It refers to people as the user did.
-- taar-hr leaves each decision to a person. It asks the user to confirm legal minimums.
-- taar-formal adds no "without prejudice" label unasked. It names no law from memory, in chat too.
-- taar-formal never ties a demand to a threat of a criminal complaint or exposure.
 - taar-business flags anti-spam law for mail that sells or promotes. It states no law from memory.
 - taar-personal asks one thing for a condolence. It invents no feeling and no promise.
 - The letter READMEs say what each skill tells your assistant.
 - The router no longer drafts when a letter skill is missing. It asks the user to add it.
-- taar-business and taar-hr now carry the rule on threats that taar-formal has.
-- taar-formal asks whose letter it is. It warns when a form may be fixed by law.
-- taar-formal never dresses a letter as a court paper. Its title now reads "formal letters".
-- taar-hr warns that some places fix the form of employment letters. It flags a resignation over conduct.
+- taar-business carries a rule on lawful threats.
 - taar-business flags lines that may admit fault. It says an opt out line is not consent.
-- taar-formal and taar-hr print a line below the letter on seeking a lawyer's advice.
 - taar-personal rereads each letter for details nobody gave. It flags barred contact.
 - Each letter README says the skill is no substitute for a lawyer's advice.
 - The skill descriptions now say "It tells the assistant never to send."

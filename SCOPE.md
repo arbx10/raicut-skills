@@ -1,12 +1,12 @@
 # RITI: scope
 
-Read from the code on 25 Dec 2026. Update this file when the code changes.
+Read from the code on 28 Dec 2026. Update this file when the code changes.
 
 ## What it does and who uses it
 
-- Ten open skills for daily work, for Claude and other agents.
+- Eight open skills for daily work, for Claude and other agents.
 - Subah runs a morning brief. Oikos, Tuli and Livery are blank rule templates.
-- Ration keeps usage low. Five TAAR skills draft letters.
+- Ration keeps usage low. Three TAAR skills help with letters.
 - Users: founders, managers and people who use Claude every day.
 
 ## Stack and hosting
@@ -31,7 +31,7 @@ Read from the code on 25 Dec 2026. Update this file when the code changes.
 ## What worries us most
 
 - Subah works beside private mail. A mistake could show private details in a brief.
-- TAAR Formal and TAAR HR drafts can carry legal weight. They are not legal advice.
+- A letter can carry legal weight. TAAR drafts are not legal advice.
 - The skills are instructions, so an assistant can still break a rule.
 - Somebody may publish a filled-in template with private facts inside.
 

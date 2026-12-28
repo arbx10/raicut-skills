@@ -33,10 +33,8 @@ Each skill is one folder. The skill itself is one plain-text file, `SKILL.md`. N
 
 | Skill | What it does | Download |
 |---|---|---|
-| [taar](skills/taar) | Picks the right letter skill. Needs the four below. | [zip](dist/taar.zip) |
+| [taar](skills/taar) | Picks the right letter skill. Needs the two below. | [zip](dist/taar.zip) |
 | [taar-business](skills/taar-business) | Letters to clients, partners, vendors and investors. | [zip](dist/taar-business.zip) |
-| [taar-formal](skills/taar-formal) | Notices, demands, complaints and authorisations. Not legal advice. | [zip](dist/taar-formal.zip) |
-| [taar-hr](skills/taar-hr) | Offers, references, resignations and other work letters. | [zip](dist/taar-hr.zip) |
 | [taar-personal](skills/taar-personal) | Thanks, apologies, condolences and invitations. | [zip](dist/taar-personal.zip) |
 
 ## Install
@@ -58,7 +56,7 @@ Each skill is one folder. The skill itself is one plain-text file, `SKILL.md`. N
 /plugin install taar --marketplace arbx10/raicut-skills
 ```
 
-The `taar` line installs all five letter skills at once. Install `taar`, or single letter skills, not both.
+The `taar` line installs all three letter skills at once. Install `taar`, or single letter skills, not both.
 
 On an older version, add the marketplace first:
 
