@@ -1,6 +1,6 @@
 ---
 name: taar
-description: "Picks the right letter skill and starts it. Use when the user types /taar or says TAAR, or asks for a letter without saying which kind, such as \"write a letter\". Routes to taar-business, taar-formal, taar-hr or taar-personal. If the kind is already clear, use that skill directly."
+description: "Picks the right letter skill and starts it. Use when the user types /taar or says TAAR, or asks for a letter without saying which kind, such as \"write a letter\". Routes to taar-business or taar-personal. If the kind is already clear, use that skill directly."
 license: MIT
 ---
 
@@ -11,16 +11,15 @@ Choose one skill, load it and follow it. Do not draft here.
 | The letter is about | Skill |
 |---|---|
 | Clients, partners, vendors, investors | taar-business |
-| Notices, demands, complaints, authorisations, offices | taar-formal |
-| Offers, references, resignations, any employment matter | taar-hr |
 | Thanks, apologies, condolences, family, friends | taar-personal |
 
-If the request makes the type clear, go straight there. Pass on every detail given. If not, ask one question with these four as buttons. Where there are no buttons, use a short numbered list.
+If the request makes the type clear, go straight there. Pass on every detail given. If not, ask one question with these two as buttons. Where there are no buttons, use a short numbered list.
 
 When two fit, let the subject decide:
 
-- A friendly reminder about an invoice is business. A final demand is formal.
-- Ending a job is HR. Ending a contract with a company is formal.
+- A friendly reminder about an invoice is business.
 - Thanking a client is business. Thanking a mentor is personal.
+
+No TAAR skill covers notices, demands, complaints, authorisations, contract endings or job letters. Say so, and do not draft one here. Suggest a lawyer, or the user's HR team for a job letter.
 
 If the chosen skill is not installed, say so and name it. Do not draft the letter without it, since its checks would be missing. Ask the user to add that skill. Never invent a fact. Never send, even when the user plainly asks.

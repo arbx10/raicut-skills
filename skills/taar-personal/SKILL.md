@@ -1,6 +1,6 @@
 ---
 name: taar-personal
-description: "Use when the user wants to say something heartfelt or delicate to a person: thanks, apologies, condolences, congratulations, invitations, farewells, or letters to family, friends and mentors. Drafts in chat first, then offers a Word file, a PDF or a mail draft. It tells the assistant never to send. For business contacts use taar-business. For references and resignations use taar-hr."
+description: "Use when the user wants to say something heartfelt or delicate to a person: thanks, apologies, condolences, congratulations, invitations, farewells, or letters to family, friends and mentors. Drafts in chat first, then offers a Word file, a PDF or a mail draft. It tells the assistant never to send. For business contacts use taar-business. Not for references or resignations."
 license: MIT
 ---
 

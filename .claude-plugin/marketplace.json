@@ -59,13 +59,11 @@
       "name": "taar",
       "source": "./",
       "strict": false,
-      "description": "All five TAAR letter skills. Business, formal, employment and personal letters, plus a router that picks the right one. Drafts in chat first. It tells the assistant never to send.",
+      "description": "All three TAAR letter skills. Business and personal letters, plus a router that picks the right one. Drafts in chat first. It tells the assistant never to send.",
       "license": "MIT",
       "skills": [
         "./skills/taar",
         "./skills/taar-business",
-        "./skills/taar-formal",
-        "./skills/taar-hr",
         "./skills/taar-personal"
       ]
     },
@@ -73,37 +71,17 @@
       "name": "taar-business",
       "source": "./",
       "strict": false,
-      "description": "Use when the user wants a letter or formal email to a client, partner, vendor or investor: introductions, proposals, follow-ups, price changes, renewals, delays, apologies and thanks. Drafts in chat first, then offers a Word file, a PDF or a mail draft. It tells the assistant never to send. For notices, demands and complaints use taar-formal. For offers, references and resignations use taar-hr.",
+      "description": "Use when the user wants a letter or formal email to a client, partner, vendor or investor: introductions, proposals, follow-ups, price changes, renewals, delays, apologies and thanks. Drafts in chat first, then offers a Word file, a PDF or a mail draft. It tells the assistant never to send. Not for notices, demands, complaints or job letters.",
       "license": "MIT",
       "skills": [
         "./skills/taar-business"
       ]
     },
     {
-      "name": "taar-formal",
-      "source": "./",
-      "strict": false,
-      "description": "Use when the user needs something on record: notices, payment demands, complaints, authorisations, disputes, contract terminations, or letters to a bank, landlord, regulator or government office. Drafts in chat first, then offers a Word file, a PDF or a mail draft. It tells the assistant never to send. Drafts only, not legal advice. For staff matters use taar-hr. For ordinary client mail use taar-business.",
-      "license": "MIT",
-      "skills": [
-        "./skills/taar-formal"
-      ]
-    },
-    {
-      "name": "taar-hr",
-      "source": "./",
-      "strict": false,
-      "description": "Use when the user is hiring, vouching for someone, confirming employment, resigning or changing a role: offers, references, recommendations, experience letters, resignations, promotions, pay changes, warnings and end-of-employment letters. Drafts in chat first, then offers a Word file, a PDF or a mail draft. It tells the assistant never to send. For contract notices outside employment use taar-formal.",
-      "license": "MIT",
-      "skills": [
-        "./skills/taar-hr"
-      ]
-    },
-    {
       "name": "taar-personal",
       "source": "./",
       "strict": false,
-      "description": "Use when the user wants to say something heartfelt or delicate to a person: thanks, apologies, condolences, congratulations, invitations, farewells, or letters to family, friends and mentors. Drafts in chat first, then offers a Word file, a PDF or a mail draft. It tells the assistant never to send. For business contacts use taar-business. For references and resignations use taar-hr.",
+      "description": "Use when the user wants to say something heartfelt or delicate to a person: thanks, apologies, condolences, congratulations, invitations, farewells, or letters to family, friends and mentors. Drafts in chat first, then offers a Word file, a PDF or a mail draft. It tells the assistant never to send. For business contacts use taar-business. Not for references or resignations.",
       "license": "MIT",
       "skills": [
         "./skills/taar-personal"

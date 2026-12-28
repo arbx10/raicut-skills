@@ -1,6 +1,6 @@
 ---
 name: taar-business
-description: "Use when the user wants a letter or formal email to a client, partner, vendor or investor: introductions, proposals, follow-ups, price changes, renewals, delays, apologies and thanks. Drafts in chat first, then offers a Word file, a PDF or a mail draft. It tells the assistant never to send. For notices, demands and complaints use taar-formal. For offers, references and resignations use taar-hr."
+description: "Use when the user wants a letter or formal email to a client, partner, vendor or investor: introductions, proposals, follow-ups, price changes, renewals, delays, apologies and thanks. Drafts in chat first, then offers a Word file, a PDF or a mail draft. It tells the assistant never to send. Not for notices, demands, complaints or job letters."
 license: MIT
 ---
 

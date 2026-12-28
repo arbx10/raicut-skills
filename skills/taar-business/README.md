@@ -2,7 +2,7 @@
 
 > Made for India, the USA, the UK, the EU, Singapore and Canada only. We do not offer it for use in any other place. We do not offer it for use in Quebec. This notice does not change the MIT licence.
 
-One of the five TAAR skills. Taar is Hindi for telegram, the old express letter.
+One of the three TAAR skills. Taar is Hindi for telegram, the old express letter.
 
 ## Use it when
 

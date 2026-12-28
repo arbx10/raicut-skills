@@ -10,19 +10,18 @@ Taar is Hindi for telegram, the old express letter. It asks what the letter is f
 
 ## What it needs
 
-The four letter skills. This one only routes.
+The two letter skills. This one only routes.
 
 | Skill | For |
 | --- | --- |
 | [taar-business](../taar-business) | Clients, partners, vendors and investors |
-| [taar-formal](../taar-formal) | Notices, demands, complaints and authorisations |
-| [taar-hr](../taar-hr) | Offers, references and resignations |
 | [taar-personal](../taar-personal) | Thanks, apologies and condolences |
 
-In Claude Code, the `taar` plugin installs all five. In the Claude apps, add each zip.
+In Claude Code, the `taar` plugin installs all three. In the Claude apps, add each zip.
 
 ## Limits
 
+- It does not cover notices, demands, complaints or job letters.
 - It tells your assistant never to send.
 - It is not legal advice. It is not a substitute for the advice of an attorney or lawyer. It is not written to fit the law of any one place.
 
