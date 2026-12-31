@@ -30,10 +30,11 @@ Put the description in double quotes if it holds a colon.
 
 ## List it
 
-Add the skill in two places.
+Add the skill in three places.
 
 1. `README.md`, in a table. Link it as `(skills/<name>)`, with its zip.
-2. `.claude-plugin/marketplace.json`, as a plugin entry of its own.
+2. `.claude-plugin/marketplace.json`, as a plugin entry of its own. Copy the description from `SKILL.md` word for word. A test compares them.
+3. `tools/ship.txt`, one line for each file in the folder. The pack stops on a file that is not listed.
 
 ## Check it
 

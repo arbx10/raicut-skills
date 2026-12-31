@@ -14,8 +14,8 @@ The two letter skills. This one only routes.
 
 | Skill | For |
 | --- | --- |
-| [taar-business](../taar-business) | Clients, partners, vendors and investors |
-| [taar-personal](../taar-personal) | Thanks, apologies and condolences |
+| [taar-business](https://github.com/arbx10/raicut-skills/tree/main/skills/taar-business) | Clients, partners, vendors and investors |
+| [taar-personal](https://github.com/arbx10/raicut-skills/tree/main/skills/taar-personal) | Thanks, apologies and condolences |
 
 In Claude Code, the `taar` plugin installs all three. In the Claude apps, add each zip.
 

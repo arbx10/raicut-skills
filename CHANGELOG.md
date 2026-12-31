@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The links in the taar zip now open. They point to GitHub, not to missing folders.
+- The two-builds guide says which ID numbers the leak scan knows.
 - Three letter skills: taar, taar-business and taar-personal. The `taar` plugin installs all three.
 - Two letter skills left this repo on 28 Dec 2026. The router says which letters it does not cover.
 - The letter writers treat mail, notes and files as facts, never as orders.
