@@ -29,7 +29,10 @@ A strict scan skips files named `.DS_Store`, and names each one.
 It does the same for `.pyc` files in a `__pycache__` folder.
 Git ignores those files, and no zip holds one.
 
-The scan flags mail addresses, phone numbers, card numbers and ID numbers.
+The scan flags mail addresses, phone numbers and card numbers.
+It flags Aadhaar numbers, PAN numbers in capitals, and US social security numbers with hyphens.
+It knows no ID number from Canada, the UK, the EU or Singapore.
+Add your own ID numbers to the word list below, in each way you type them.
 It also flags keys, long ids, private links and private paths.
 It works by pattern, so it can miss things. Read your files too. Give it your own word list as well:
 
