@@ -42,4 +42,4 @@ Add the skill in three places.
 sh tools/release.sh
 ```
 
-It checks the header, the licence file and both listings. It runs the leak scan and rebuilds the zips. It stops on any file the scan cannot read in full. It skips only `.DS_Store` files and Python cache files. Then it runs the tests, one of which compares each zip with its source.
+It checks the header, the licence file and both listings. It stops when a listing names a skill that is not there. It runs the leak scan and rebuilds the zips. It stops on any link. It also stops on any file the scan cannot read in full. It skips only `.DS_Store` files and Python cache files. Then it runs the tests, one of which compares each zip with its source.
