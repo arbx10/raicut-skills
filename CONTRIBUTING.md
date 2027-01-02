@@ -15,6 +15,7 @@ sh tools/release.sh
 ```
 
 The release script must end with "release: ok".
+GitHub runs the same check on each pull request. There, a skipped test fails the run too.
 
 ## House rules
 

@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+- The release check stops when a listing names a skill that has gone. It reads the marketplace file and the README.
+- A plugin from another repo, and an install line for another marketplace, both pass.
+- The release check looks for `PRIVATE.md` in every folder, not only under `skills/`.
+- `ALLOW` now passes a private word only inside the allowed text. It used to pass the whole line.
+- So `ALLOW` must hold the private word itself. Other text on the same line no longer helps.
+- Private words with accents match in any letter case, on any system. Extra spaces in a phrase hide nothing.
+- The leak scan finds mail addresses with a gap or a tag inside. A line end inside hides nothing either.
+- It finds mail addresses spelt out in words, or split over two table cells.
+- It finds eight digit local numbers, and Indian mobiles split by a dot.
+- It finds PAN numbers in lower case. It finds UK National Insurance, UK driving licence and Singapore ID numbers.
+- It finds passwords with no quotes, in any letter case. After a tight `=`, five characters are enough.
+- It finds ids from 20 characters that mix letters and digits.
+- It finds private links to Notion, Box, OneDrive, SharePoint and Figma.
+- It finds private network addresses and street addresses.
+- So a fork may see new findings in text that passed before. The two-builds guide names the usual ones.
+- GitHub now runs the tests and the release check. It does so on each pull request and each push to `main`.
+- The leak scan reads the name and target of each link. A strict scan, and so a release, stops on any link.
 - The links in the taar zip now open. They point to GitHub, not to missing folders.
 - The two-builds guide says which ID numbers the leak scan knows.
 - Three letter skills: taar, taar-business and taar-personal. The `taar` plugin installs all three.

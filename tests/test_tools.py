@@ -4,6 +4,7 @@ Planted samples are joined from parts here, so the leak scan stays clean on this
 """
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -36,11 +37,11 @@ class LeakScan(unittest.TestCase):
     def test_plants_are_found(self):
         plants = [
             'jo' + AT + 'example.org', '98765 ' + '43210', '+1 415 ' + '555 2671', '(415) ' + '555-2671',
-            '415-' + '555-2671', '+44 20 ' + '7946 0958', '020 ' + '7946 0958', '+65 9123 ' + '4567',
-            '4111 1111 ' + '1111 1111', '1234 5678 ' + '9012', 'ABCDE' + '1234F', '123-45' + '-6789',
+            '415-' + '555-2671', '+44 20 79' + '46 0958', '020 79' + '46 0958', '+65 91' + '23 4567',
+            '4111 11' + '11 1111 1111', '1234 56' + '78 9012', 'ABCDE' + '1234F', '123-45' + '-6789',
             'sk-' + 'abc123DEF456ghi789', 'AKIA' + 'IOSFODNN7EXAMPLE', 'xoxb-' + '1234-5678-abcd',
             'password = ' + '"hunter2hunter2"', '-----BEGIN RSA ' + 'PRIVATE KEY-----', 'g' * 30,
-            '550E8400-' + 'E29B-41D4-A716-4466' + '55440000', 'https://claude.ai/' + 'code/abc',
+            '550E8400-' + 'E29B-41D4-A716-446655' + '440000', 'https://claude.ai/' + 'code/abc',
             'https://claude.ai/' + 'artifact/abc', 'https://www.dropbox.com/' + 's/abc/x',
             '(415)' + '555-0123', 'DB_PASSWORD=' + 'hunter2hunter2', 'ASIA' + 'IOSFODNN7EXAMPLE',
             'glpat-' + 'abc123DEF456ghi7', 'https://hooks.slack.com/' + 'services/T0/B0', '/root' + '/notes.md',
@@ -94,6 +95,139 @@ class LeakScan(unittest.TestCase):
     def test_typeset_text_passes(self):
         self.hits(('2019\u20132024, 10\u201315 px, 1080\u00a0by\u00a01920', '50&nbsp;000 to 75&nbsp;000', '\u20b91,20,000 \u2013 \u20b92,55,000', '2026\u201112\u201123',
                    'width: 50%25; url(%23grad)', '"%-14s %02d %5d%%"', 'https://example.org/a%20b?x=1%2C2', '12345\t67890'), 0)
+
+    def missed(self, samples, label='', form='x %s y\n'):
+        """Put each sample in its own file and scan once. Give back those that no finding of this kind names."""
+        for i, text in enumerate(samples):
+            self.put('s/n%d.md' % i, form % text.replace('~', ''))
+        out = '\n'.join(x for x in self.scan().stdout.split('\n\n') if x.startswith('FOUND: ' + label))
+        shutil.rmtree(os.path.join(self.dir, 's'))
+        return [x for i, x in enumerate(samples) if './s/n%d.md:' % i not in out]
+
+    def found(self, label, samples):
+        """Each sample is found with text round it, and as the whole line."""
+        for form in ('x %s y\n', '%s\n'):
+            with self.subTest((label, form)):
+                self.assertEqual(self.missed(samples, label, form), [])
+
+    def test_hidden_mail_is_found(self):
+        self.found('mail address', (
+            'jo @~ example.org', 'jo@~ example.org', 'jo ~@example.org', 'jo@~example .org', 'jo@~example. org', 'jo@~exam ple.org',
+            'jo\t@~\texample.org', 'jo\u00a0@~\u2009example.org', 'jo@~ mail . example . co.uk', 'JO @~ EXAMPLE . ORG', 'Jo @~ Example.Org',
+            'jo@~<b>example.org</b>', 'jo<span>@~</span>example.org', 'jo<!-- x -->@~example.org', 'jo@~**example**.org', 'jo&#64;~ example.org',
+            'jo@~\nexample.org', 'jo\n@~example.org', 'jo@~\r\n  example.org', 'jo@~example\n.org', 'jo@~example.\norg', 'jo\n@~\nexample.org',
+            '> jo@~\n> example.org', '# jo@~\n# example.org', 'jo@~<br>\nexample.org', 'jo@~\n\nexample.org', 'jo at~ example\ndot org',
+            'jo at~ example dot org', 'jo [at]~ example [dot] org', 'jo(at)~example.org', 'Jo AT~ Example DOT org', 'jo@~example dot org', '| jo@ ~| example.org |', '<td>jo@</td>~<td>example.org</td>',
+            'jo <at>~ example <dot> org', 'jo at~ mail dot example dot co dot uk', 'jo-at-~example-dot-org', 'jo_at_~example_dot_org'))
+        self.put('a.md', 'one\nmail jo@' + '\nexample.org\n')
+        self.assertIn('./a.md:2:jo' + AT + 'example.org\n', self.scan().stdout)   # the line where it starts
+
+    def test_hidden_credits_pass(self):
+        mail = 'jo' + AT + 'example.org'
+        self.put('credits.json', json.dumps({'name': 'Jo', 'email': mail, 'phone': ''}, indent=2) + '\n')
+        self.put('a.md', 'jo ' + AT + ' example.org\n')
+        self.assertEqual(self.scan().returncode, 0, self.scan().stdout)
+
+    def test_more_phones_are_found(self):
+        self.found('phone number', ('98765.~43210', '98765 -~ 43210', '9876 543 ~210', '9876.543.~210', '9123~4567', '9123 ~4567', '6123-~4567',
+                                    '7946 ~0958', '8123~4560', '2345 ~6789', 'No.9123 ~4567'))
+
+    def test_more_ids_are_found(self):
+        self.found('card or ID number', (
+            'abcpe~1234f', 'Abcpe~1234F', 'AB 12 34 ~56 C', 'AB123~456C', 'ab123~456c', 'AB-12-34-~56-C', 'MORGA~657054SM9IJ',
+            'S1234~567D', 's1234~567d', 'T1234~567J', 'F1234~567N', 'G 1234~567 X', 'M1234~567-K', 'ab 12 34 ~56 c', 'ab-12-34-~56-c'))
+
+    def test_bare_passwords(self):
+        self.found('key or password', (
+            'pa~ssword=hunter22', 'pa~ssword=correcthorse', 'pa~ssword: hunter2', 'Pa~ssword: hunter22', '**Pa~ssword:** hunter22', 'db_pa~ssword = hunter22',
+            'pa~sswd=hunter22', 'p~wd: hunter22', 'pa~ssphrase: correct7horse', 'the pa~ssword is hunter22', '| pa~ssword | hunter22 |', 'pa~ssword: `hunter22`',
+            'se~cret=abcdefgh', 'to~ken: abc12345', 'ap~i_key=abcdefgh', 'ap~ikey: abc12345', 'https://example.org/?to~ken=abcdefgh', 'pa~ssword := Pa$$w0rd1',
+            'PA~SSWORD: 7hunters', 'pa~ssword: \npa~ssword: correcthorsebattery\n',
+            'pa~ssword=value', 'pa~ssword=letmein', 'pa~ssword=secret', 'pa~ssword=hunter', 'pa~ssword=abc123', 'pa~sswd: abc123', "pa~ssword='letmein'",
+            'pa~ssword="letmein"', '<b>Pa~ssword</b>: hunter22', '<td>Pa~ssword</td><td>hunter22</td>'))
+        # The value sits on a later line.
+        self.assertEqual(self.missed(('pa~ssword:\n  hunter22', '**Pa~ssword:**\n\n`hunter22`', 'pa~ssword =\nhunter22'), 'key or password', '%s\n'), [])
+
+    def test_line_shows_once(self):
+        self.put('a.md', 'pa' + 'ssword = "hunter2hunter2"\n')
+        self.assertEqual(self.scan().stdout.count('a.md:1:'), 1)
+
+
+    def test_shorter_ids_are_found(self):
+        self.found('long id or token', ('a1B2c3D4e5F6g7~H8i9J0k1L2m3N', 'a1b2c3d4e5~f6a7b8c9d0', 'Ab3-x9_Qz7Lm2~Pq8Rt4w', 'g' * 30, 'a1b2c3d4-e5f6a7b8~-c9d0e1f2a'))
+
+    def test_more_links_are_found(self):
+        self.found('private link', (
+            'https://www.notion.~so/acme/plan', 'https://acme.notion.~site/plan', 'https://app.notion.~com/p/x', 'https://app.box.~com/s/abc',
+            'https://acme.app.box.~com/file/12', 'https://box.~com/s/abc', 'https://1drv.~ms/w/abc', 'https://onedrive.live.~com/?id=1',
+            'https://acme-my.sharepoint.~com/personal/x', 'https://www.figma.~com/design/abc/x', 'https://figma.~com/file/abc', 'https://www.notion.~com/acme/Plan-123',
+            'https://notion.~com/p/abc', 'https://app.box.~com/embed/s/abc', 'https://d.docs.live.~net/abc/file.docx', 'HTTPS://WWW.NOTION.~SO/acme', 'box.~com/s/abc'))
+
+    def test_addresses_are_found(self):
+        self.found('private network address', ('10.1.~2.3', '192.168.~0.1:8080', '172.16.~5.4', 'at 172.31.~5.4.', 'fd12:3456:~789a::1', 'fd00:~:1', 'fd12:3456:~789a::1/48', 'http://10.0.~0.1/x'))
+        self.found('street address', (
+            '221B ~Baker Street', '12 ~Long Hill Rd', '350 ~5th Avenue', '12/3 ~MG Road', '9, ~Acacia Lane', '12 ~baker street', '12 ~Oak Drive', '4 ~BAKER STREET',
+            "12 ~O'Neill Road", '12, St ~Mary\u2019s Road', '12 ~B\u00fcchner Street', '12 ~\u00c9lys\u00e9e Road', '12 ~Elm Close, York', '12 ~Elm Court.'))
+        self.assertEqual(self.missed(('12 ~Elm Close', '3 ~Park Place'), 'street address', '%s\n'), [])
+
+    def test_plain_lines_pass(self):
+        """Text that is near a new pattern and holds nothing private."""
+        plain = (
+            'Ask the tests. Then read @example, a handle', '    @unittest.skipIf(x)\n    def a():', 'pass\n' + '@functools.wraps(f)', 'use actions/checkout@v4. In CI it runs',
+            'npm install pkg@latest README.md', 'look at the dot in the middle', 'Read it at example.org today', 'sold 3 @ 10.50 in all', 'a @ b.T',
+            '3840 2160', '2026-2027', '20261228', '8000-9000', '1920x1080', '#91234567', '0.91234567', 'version 10.2.3', '1.10.0.0.1', '172.32.0.1',
+            'Long id or token: 28 letters', 'Password: required', 'token = get_token()', 'password: $DB_PASS1', 'secret: ${{ secrets.KEY1 }}',
+            'token: string', 'tokens: 12345678', 'password=args[1]', 'PASSWORD=$PASS1234', 'Keep the password safe', '<input type="password" id="pass-field1">',
+            'sample-model-4-with-a-plan', '2026-12-28-letter-notes', 'Screenshot-2026-12-28-at', 'getElementsByClassName', 'x86_64-unknown-linux-gnu',
+            '3 Google Drive links', 'Step 2 on the road', '5 steps down the street', 'https://www.notion.com/help', 'https://www.box.com/home', 'figma.com/community',
+            'A sandbox.com/s/x link', 'AB 12 34', 'S1234567')
+        self.assertEqual([x for x in plain if x not in self.missed(plain)], [])
+
+    def test_near_misses_pass(self):
+        """Dates, amounts, design tokens, names in code and common phrases."""
+        plain = (
+            '25122026', '31121999', '28022026', '$45678901', '\u00a345678901', '\u20ac45678901', '\u20b945678901',
+            'design token: #FF00AA11', 'Token: fds-blue-500', 'token: blue-500', 'token = spacing-4x', 'token: 10px20px', 'token | 2026-12-31', 'max_token = 8192000',
+            'password: process.env.DB_PASS', 'apiKey: process.env.API_KEY1', 'password = self.password', 'password=config.db_pass1',
+            '2 Column Layout Close', '4 Tap Close', 'Section 4 Market Place', '4 Large Square tiles', '24 Hour Place', '10 Best Street food',
+            '2 Shared Drive links', '1 External Drive', '4 Lane Highway', '5 open street', '12 wrong road', '4 \u2013 Street', '3 \u2022 Road',
+            'to 12 34 56 a', 'https://www.notion.com/help/guides', 'https://www.notion.com/en-gb/product/ai', 'utf8-to-utf16-converter')
+        self.assertEqual([x for x in plain if x not in self.missed(plain)], [])
+
+    def test_passed_text_is_narrow(self):
+        """Harmless text never clears the rest of its line or its value."""
+        self.found('phone number', ('25122026 and 9123~4567', '$45678901 or 9123~4567', '+65 2512~2026', '4512~2026'))
+        self.found('key or password', ('to~ken: blue-500X9zQ1', 'token: blue-500, pa~ssword: hunter22', 'pa~ssword = self.password, pa~ssword = hunter22',
+                                       'pa~ssword: blue-500', 'se~cret: 2026-12-31', 'pa~ssword: self.x-9Kj2'))
+        self.found('street address', ('2 Shared Drive, 12 ~Oak Drive', '12 wrong road, 12 ~baker street'))
+
+    def test_long_line_ends(self):
+        self.put('a.md', 'a' * 300000 + ' ' * 50000 + '<!--' * 20000 + 'jo ' + AT + ' example.org\n')
+        done = subprocess.run(['sh', SCAN, self.dir], capture_output=True, text=True, timeout=60)
+        self.assertIn('FOUND: mail address', done.stdout)
+
+    def test_many_addresses_end(self):
+        """The time once grew with the square of the count: 34 seconds for this line."""
+        path = self.put('a.md', ' '.join('user%d%sex%d.example' % (i, AT, i) for i in range(16000)) + '\n')
+        done = subprocess.run([sys.executable, '-I', os.path.join(ROOT, 'tools', 'fold.py'), path], capture_output=True, text=True, timeout=20)
+        self.assertEqual((done.returncode, done.stdout), (0, ''))   # grep finds them as typed, and no part of one shows
+
+    def test_failed_sed_stops_it(self):
+        stub = os.path.dirname(self.put('bin/sed', '#!/bin/sh\ncase "$*" in *wrong*) exit 1 ;; esac; exec %s "$@"\n' % shutil.which('sed')))
+        os.chmod(os.path.join(stub, 'sed'), 0o755)
+        done = self.scan(PATH=stub + os.pathsep + os.environ['PATH'])
+        self.assertEqual((done.returncode, 'clean' in done.stdout), (2, False), done.stderr)
+
+    def test_pinned_action_passes(self):
+        pin = '0123a' * 8
+        for name, line, want in (
+                ('.github/workflows/a.yml', '      - uses: actions/checkout@%s # v1.2.3', 0), ('.github/workflows/a.yaml', '        uses: a/b/c@%s', 0),
+                ('.github/workflows/a.yml', '      - run: x %s', 1), ('.github/workflows/a.yml', '      - uses: a/b@%s0', 1),
+                ('.github/workflows/a.yml', '      - uses: a/b@%s # ' + pin, 1), ('notes.yml', '      - uses: a/b@%s', 1)):
+            with self.subTest((name, line)):
+                path = self.put(name, line % pin + '\n')
+                self.assertEqual(self.scan().returncode, want, self.scan().stdout)
+                os.remove(path)
 
     def test_failed_fold_stops_it(self):
         stub = os.path.dirname(self.put('bin/python3', '#!/bin/sh\nexit 1\n'))
@@ -248,7 +382,7 @@ class LeakScan(unittest.TestCase):
             self.assertEqual(done.returncode, 1)
             for hit in ('a.md:1:', 'b.md:1:', 'b.md:2:'):
                 self.assertEqual(done.stdout.count(hit), 1, done.stdout)
-            self.assertEqual(self.scan(DENYLIST=words, LC_ALL='C.UTF-8', ALLOW='z').stdout.count('a.md:1:'), 0)
+            self.assertEqual(self.scan(DENYLIST=words, LC_ALL='C.UTF-8', ALLOW='zorble').stdout.count('a.md:1:'), 0)
 
     def test_private_list_with_bom(self):
         with tempfile.TemporaryDirectory() as t:
@@ -312,8 +446,73 @@ class LeakScan(unittest.TestCase):
                 with self.subTest(allow):
                     self.assertEqual(self.scan(DENYLIST=words, ALLOW=allow).returncode, 1)
 
+    def listed(self, words, **env):
+        """Scan with this private list, and give back the exit code and the text."""
+        with tempfile.TemporaryDirectory() as t:
+            path = os.path.join(t, 'words.txt')
+            with open(path, 'w', encoding='utf-8') as f:
+                f.write(words)
+            done = self.scan(DENYLIST=path, **env)
+        return done.returncode, done.stdout + done.stderr
+
+    def test_allow_is_narrow(self):
+        words = 'Zorble\nMumble\nZorble Plan\n'
+        for text, allow, want in (
+                ('by Zorble, for mumble', 'Zorble', 1), ('by Zorble, for zorble', 'Zorble', 1), ('by Zorble Plan', 'Zorble', 1),
+                ('by Zorble', 'Zorb', 1), ('by Zorble', 'by', 1), ('by Zorble, with Zorble', 'Zorble', 0),
+                ('by Zorble, for Mumble', 'Zorble\nMumble', 0), ('by Zorble Plan', 'Zorble Plan', 0)):
+            with self.subTest((text, allow)):
+                self.put('a.md', text + '\n')
+                code, out = self.listed(words, ALLOW=allow)
+                self.assertEqual((code, 'a.md:1:' in out), (want, want == 1), out)
+        # An allowed name in the path does not pass the words in the file.
+        os.remove(os.path.join(self.dir, 'a.md'))
+        self.put('Zorble/a.md', 'the mumble deal\n')
+        self.assertEqual(self.listed(words, ALLOW='Zorble')[0], 1)
+
+    def test_accents_need_no_locale(self):
+        for locale in ('C', 'POSIX', 'C.UTF-8', 'no_SUCH.UTF-8'):
+            for word, text in (('Zo\u00e9', 'for ZO\u00c9 now'), ('ZO\u00c9', 'for zo\u00e9 now'), ('Zo\u00e9', 'for ZOE\u0301 now'),
+                               ('\u00c9clair Plan', 'an \u00e9clair  plan'), ('Zo\u00e9', 'for ZO&Eacute; now')):
+                with self.subTest((locale, ascii(word), ascii(text))):
+                    self.put('a.md', text + '\n')
+                    code, out = self.listed(word + '\n', LC_ALL=locale)
+                    self.assertEqual((code, 'a.md:1:' in out), (1, True), out)
+        self.assertEqual(self.listed('\u00a0\n')[0], 2)   # a list of blanks is never clean
+        self.put('a.md', 'for zoe now\n')
+        self.assertEqual(self.listed('Zo\u00e9\n', LC_ALL='C')[0], 0)
+        os.remove(os.path.join(self.dir, 'a.md'))
+        self.put('ZO\u00c9.md', 'hi\n')
+        self.assertEqual(self.listed('Zo\u00e9\n', LC_ALL='C')[0], 1)
+
+    def test_links_are_named(self):
+        mail = 'jo' + AT + 'example.org'
+        for name, target, loose in ((mail, 'a.md', 1), ('a', '/home/' + 'jo/notes.md', 1), ('a', 'gone', 0), ('zorble', 'a.md', 0),
+                                    ('dist', 'a.md', 0)):
+            with self.subTest((name, target)):
+                path = os.path.join(self.dir, name)
+                os.symlink(target, path)
+                done = self.scan(STRICT='')
+                self.assertEqual(done.returncode, loose, done.stdout)
+                self.assertIn('NOT FOLLOWED (links, look at these by hand):\n./' + name, done.stdout)
+                done = self.scan(STRICT='1')
+                self.assertEqual((done.returncode, 'clean' in done.stdout), (1, False))
+                self.assertIn('FOUND: links, which the scan does not follow\n./' + name, done.stdout)
+                self.assertEqual(self.listed('zorble\n')[0], 1 if name == 'zorble' else loose)
+                os.remove(path)
+
 
 class Shipped(unittest.TestCase):
+    def test_workflow_is_pinned(self):
+        """A moved tag could change the code that runs. So each action names a full commit."""
+        with open(os.path.join(ROOT, '.github', 'workflows', 'check.yml'), encoding='utf-8') as f:
+            text = f.read()
+        uses = re.findall(r'uses: *(.*)', text)
+        self.assertTrue(uses)
+        for line in uses:
+            self.assertRegex(line, r'^[\w.-]+/[\w./-]+@[0-9a-f]{40} # v\d')
+        self.assertIn('permissions:\n  contents: read\n', text)
+
     def test_finder_never_in_git(self):
         """The strict scan skips these files, so git must never take one."""
         with open(os.path.join(ROOT, '.gitignore'), encoding='utf-8') as f:
@@ -417,6 +616,82 @@ class Release(unittest.TestCase):
         self.write('skills', 'tuli', 'Private.md')
         done = subprocess.run(['sh', 'tools/pack.sh'], cwd=self.dir, capture_output=True, text=True)
         self.assertEqual((done.returncode, os.path.exists(self.path('dist', 'tuli.zip'))), (1, False), done.stdout)
+
+    def test_guard_file_anywhere(self):
+        for parts in (('PRIVATE.md',), ('notes', 'deep', 'Private.md'), ('docs', 'private.MD'), ('dist', 'x', 'PRIVATE.md')):
+            with self.subTest(parts):
+                self.write(*parts)
+                done = self.release()
+                self.assertEqual((done.returncode, 'PRIVATE BUILD FOUND' in done.stdout, '/'.join(parts) in done.stdout),
+                                 (1, True, True), done.stdout)
+                self.assertFalse(os.path.exists(self.path('dist', 'tuli.zip')))
+                os.remove(self.path(*parts))
+
+    def edit(self, name, old, new):
+        with open(self.path(*name.split('/')), encoding='utf-8') as f:
+            text = f.read()
+        self.assertIn(old, text)
+        with open(self.path(*name.split('/')), 'w', encoding='utf-8') as f:
+            f.write(text.replace(old, new))
+
+    def listed(self):
+        done = subprocess.run([sys.executable, '-I', 'tools/listed.py'], cwd=self.dir, capture_output=True, text=True)
+        return done.returncode, done.stdout
+
+    def test_withdrawn_skill_stops(self):
+        """The folder, the README row and the ship lines go. The marketplace entry stays behind."""
+        shutil.rmtree(self.path('skills', 'ration'))
+        for name in ('README.md', 'tools/ship.txt'):
+            with open(self.path(*name.split('/')), encoding='utf-8') as f:
+                lines = [x for x in f if 'ration' not in x]
+            with open(self.path(*name.split('/')), 'w', encoding='utf-8') as f:
+                f.writelines(lines)
+        done = self.release()
+        self.assertEqual(done.returncode, 1, done.stdout)
+        self.assertIn('NO SUCH SKILL: ./skills/ration in .claude-plugin/marketplace.json', done.stdout)
+
+    def test_every_listing_read(self):
+        market = '.claude-plugin/marketplace.json'
+        self.assertEqual(self.listed(), (0, ''))
+        for name, old, new, why in (
+                (market, '"./skills/tuli"', '"./skills/Tuli"', 'NO SUCH SKILL: ./skills/Tuli'),
+                (market, '"./skills/tuli"', '"./skills/"', 'NO SUCH SKILL: ./skills/ in'),
+                (market, '"./skills/tuli"', '', 'LISTS NO SKILL: tuli'),
+                ('README.md', '(dist/tuli.zip)', '(dist/gone.zip)', 'NO SUCH SKILL: dist/gone.zip'),
+                ('README.md', '(skills/tuli)', '(skills/gone)', 'NO SUCH SKILL: skills/gone'),
+                ('README.md', 'install tuli ', 'install gone ', 'FOR NO PLUGIN: gone')):
+            with self.subTest(new):
+                self.edit(name, old, new)
+                code, out = self.listed()
+                self.assertEqual((code, why in out), (1, True), out)
+                self.edit(name, new, old) if new else shutil.copy(os.path.join(ROOT, market), self.path('.claude-plugin'))
+
+    def test_every_readme_form_read(self):
+        here = 'https://github.com/arbx10/raicut-skills/'
+        for line, why in (
+                ('<a href="skills/gone">g</a>', 'skills/gone'), ('[gone]: skills/gone', 'skills/gone'), ('[g](<skills/gone>)', 'skills/gone'), ('see `./skills/gone`.', 'skills/gone'),
+                (here + 'tree/main/skills/gone', 'skills/gone'), (here + 'raw/main/dist/gone.zip', 'dist/gone.zip'),
+                ('Run `/plugin install gone --marketplace arbx10/raicut-skills` now', 'NO PLUGIN: gone'), ('claude plugin install --scope user gone@riti', 'NO PLUGIN: gone'),
+                ('/plugin install github@claude-plugins-official', ''), ('claude plugin install --scope user subah@riti', ''), ('claude plugin install -s user subah', ''),
+                ('/plugin install fds --marketplace arbx10/ffs', ''), ('https://github.com/arbx10/ffs/tree/main/skills/fds', ''),
+                ('/plugin install <name>', ''), ('Put it in skills/<name>, or in your skills directory.', ''), ('~/.claude/skills/mine', '')):
+            with self.subTest(line):
+                with open(self.path('README.md'), 'a', encoding='utf-8') as f:
+                    f.write('\n%s\n' % line)
+                code, out = self.listed()
+                self.assertEqual((code, why in out), (1 if why else 0, True), out)
+                shutil.copy(os.path.join(ROOT, 'README.md'), self.dir)
+
+    def test_outside_plugin_passes(self):
+        name = self.path('.claude-plugin', 'marketplace.json')
+        with open(name, encoding='utf-8') as f:
+            market = json.load(f)
+        for source, want in (({'source': 'github', 'repo': 'example/ext'}, 0), ('./', 1)):
+            with self.subTest(source):
+                with open(name, 'w', encoding='utf-8') as f:
+                    json.dump(dict(market, plugins=market['plugins'] + [{'name': 'ext', 'source': source}]), f)
+                code, out = self.listed()
+                self.assertEqual((code, 'LISTS NO SKILL: ext' in out), (want, want == 1), out)
 
     def pack(self):
         done = subprocess.run(['sh', 'tools/pack.sh'], cwd=self.dir, capture_output=True, text=True, errors='replace')

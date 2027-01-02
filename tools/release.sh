@@ -1,7 +1,7 @@
 #!/bin/sh
 # Release check for this repo. POSIX sh, grep, zip and Python 3.
 # 1. Every skill has a valid header.  2. Every skill is listed in the README
-# and the marketplace file.  3. Leak scan, with STRICT=1.  4. Rebuild dist/<name>.zip with
+# and the marketplace file, and each listed skill is there.  3. Leak scan, with STRICT=1.  4. Rebuild dist/<name>.zip with
 # tools/pack.sh.  5. Tests, credits and zips included.
 # Usage: sh tools/release.sh        (run from the repo root)
 
@@ -20,6 +20,9 @@ for d in skills/*/; do
     cmp -s LICENSE "$d/LICENSE" || { echo "LICENSE FILE MISSING OR CHANGED: $d"; fail=1; }
 done
 
+# A listing whose skill has gone would load the other skills in its place.
+python3 -I tools/listed.py || { echo "BAD LISTING: see tools/listed.py"; fail=1; }
+
 # A zip whose skill has gone would still ship.
 for z in dist/*.zip; do
     [ -f "$z" ] || continue
@@ -34,9 +37,15 @@ if grep -rnE 'fonts\.(googleapis|gstatic)\.com' skills; then
     fail=1
 fi
 
-# A private build carries a PRIVATE.md guard file. It must never ship from here.
-if find skills -name '[Pp][Rr][Ii][Vv][Aa][Tt][Ee].[Mm][Dd]' | grep -q .; then
-    echo "PRIVATE BUILD FOUND: remove it from skills/ before any release"
+# A private build carries a PRIVATE.md guard file. It must never ship from here, whatever folder it is in.
+# A folder that find cannot enter may hold one. That stops the release too.
+guard=$(find . -path ./.git -prune -o -name '[Pp][Rr][Ii][Vv][Aa][Tt][Ee].[Mm][Dd]' -print) || {
+    echo "PRIVATE BUILD CHECK: could not walk every folder"
+    fail=1
+}
+if [ -n "$guard" ]; then
+    printf '%s\n' "$guard" | tr '\001-\011\013-\037\177' '?'
+    echo "PRIVATE BUILD FOUND: remove it from this folder before any release"
     fail=1
 fi
 
